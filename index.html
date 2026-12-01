@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F5F7FA">
 <title>Portofolio Data Science — Arraihan Tahta Ainullah</title>
 <meta name="description" content="Portofolio Arraihan Tahta Ainullah — data science & machine learning: K-Means clustering pendidikan, SVM vs XGBoost, dan dashboard interaktif berbasis Streamlit.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -247,7 +249,135 @@
     .nav-links a { font-size: 14px; }
     .contact-actions .btn { font-size: 13.5px; }
   }
+  /* ---------- TEMA TERANG / GELAP / SISTEM ---------- */
+  :root { color-scheme: light; }
+
+  .theme-toggle {
+    appearance: none; min-height: 44px; min-width: 44px;
+    border: 1px solid #4A6285; border-radius: 10px; background: transparent;
+    color: #FFFFFF; font-family: inherit; font-size: 14px; font-weight: 600;
+    padding: 0 12px; cursor: pointer; touch-action: manipulation; white-space: nowrap;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .theme-toggle:hover, .theme-toggle:focus-visible { border-color: #7FDDE5; color: #FFFFFF; outline: 3px solid rgba(127, 221, 229, 0.35); outline-offset: 2px; }
+
+  html.dark {
+    color-scheme: dark;
+    --accent: #4FD1C5;
+    --cyan: #7FDDE5;
+    --ink: #F5F7FA;
+    --muted: #C9D4E3;
+    --muted-2: #E2E8F0;
+  }
+
+  html.dark body { background: #0F1B2D; color: #F5F7FA; }
+  html.dark ::selection { background: rgba(79, 209, 197, 0.32); color: #F5F7FA; }
+
+  html.dark .hero { background: #0A1424; color: #FFFFFF; }
+  html.dark .nav { border-bottom-color: rgba(36, 57, 90, 0.75); }
+  html.dark .hero-card { background: #16263D; border-color: #24395A; }
+
+  html.dark .section-alt { background: #111E32; border-color: #24395A; }
+  html.dark .project-card { background: #16263D; border-color: #2C3F5C; color: #F5F7FA; }
+  html.dark .case-text { color: #E2E8F0; }
+  html.dark .case-label { color: #7FDDE5; }
+  html.dark .project-tools { color: #C9D4E3; }
+  html.dark .project-link { color: #7FDDE5; }
+  html.dark .projects-sub { color: #C9D4E3; }
+
+  html.dark .pill { background: #1E2F48; border-color: #2C3F5C; color: #F5F7FA; }
+  html.dark .about-photo { background: #1E2F48; border-color: #2C3F5C; }
+  html.dark .about-text p { color: #E2E8F0; }
+  html.dark .about-text .meta { color: #C9D4E3; }
+
+  html.dark .exp-row { border-top-color: #2C3F5C; }
+  html.dark .exp-date { color: #C9D4E3; }
+  html.dark .exp-body { color: #E2E8F0; }
+  html.dark .exp-body h3 { color: #F5F7FA; }
+  html.dark .exp-body ul, html.dark .exp-body p { color: #E2E8F0; }
+
+  html.dark .skill-label { color: #7FDDE5; }
+  html.dark .section-title { color: #F5F7FA; }
+
+  html.dark .btn-primary { background: #7FDDE5; color: #0F1B2D; }
+  html.dark .btn-ghost { border-color: #3A4F6D; color: #F5F7FA; }
+  html.dark .theme-toggle { border-color: #3A4F6D; background: #16263D; color: #F5F7FA; }
+  html.dark .theme-toggle:hover, html.dark .theme-toggle:focus-visible { border-color: #7FDDE5; color: #FFFFFF; }
+
+  html.dark .nav-toggle { border-color: #4A6285; }
+  html.dark .nav-toggle span { background: #C9D4E3; }
+
+  html.dark .contact { background: #0A1424; color: #FFFFFF; }
+  html.dark .contact h2 { color: #FFFFFF; }
+  html.dark .contact p { color: #C9D4E3; }
+  html.dark .contact a.btn-ghost { border-color: #3A4F6D; color: #FFFFFF; }
+
+  html.dark footer { background: #020617; color: #C9D4E3; }
+
+  /* ---------- ANDROID & LAYAR KECIL ---------- */
+  @media (max-width: 480px) {
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    body { font-size: 15px; }
+
+    .container { padding-left: 14px; padding-right: 14px; }
+    .nav { padding: 12px 14px; gap: 8px; }
+    .brand { font-size: 15px; max-width: calc(100% - 118px); overflow-wrap: anywhere; }
+    .theme-toggle { min-height: 42px; min-width: 42px; padding: 0 10px; font-size: 12px; }
+    .nav-toggle { min-height: 42px; min-width: 42px; height: 42px; width: 42px; }
+
+    .hero-inner { padding: 32px 14px 56px; gap: 28px; }
+    .hero h1 { font-size: clamp(28px, 8vw, 38px); }
+    .hero-lede { font-size: 16px; }
+    .hero-actions { gap: 10px; padding-top: 4px; }
+    .hero-actions .btn { width: 100%; justify-content: center; padding: 0 16px; }
+    .hero-card { padding: 16px; }
+
+    .section { padding: 48px 14px; }
+    .section-title { font-size: 25px; }
+    .projects-wrap { gap: 24px; }
+    .projects-grid { gap: 16px; }
+    .project-card { padding: 16px; border-radius: 14px; flex-basis: 100%; }
+    .project-card h3 { font-size: 19px; }
+    .project-tools { font-size: 12px; }
+    .case-text { font-size: 14px; line-height: 1.6; }
+    .project-links { gap: 6px 12px; }
+    .project-link { min-height: 42px; }
+
+    .skills-grid, .skill-pills { gap: 12px; }
+    .skill-group { flex-basis: 100%; }
+    .pill { font-size: 13px; padding: 5px 11px; }
+
+    .about-grid { gap: 20px; }
+    .about-text p { font-size: 16px; }
+    .about-photo { max-width: 100%; }
+
+    .exp-row { padding-top: 18px; }
+    .exp-date, .exp-body ul, .exp-body p { font-size: 14px; }
+    .contact { padding: 56px 14px; }
+    .contact-actions .btn { width: 100%; justify-content: center; }
+  }
+
+  @media (max-width: 380px) {
+    .brand { max-width: calc(100% - 104px); }
+    .theme-toggle { padding: 0 8px; font-size: 11px; min-width: 40px; min-height: 40px; }
+    .nav-toggle { min-width: 40px; min-height: 40px; width: 40px; height: 40px; }
+  }
+
 </style>
+<script>
+  (function () {
+    var KEY = 'tahta-id-portfolio-theme';
+    var root = document.documentElement;
+    var mode = 'system';
+    try { var saved = localStorage.getItem(KEY); if (saved === 'light' || saved === 'dark' || saved === 'system') mode = saved; } catch (e) {}
+    var systemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var dark = mode === 'dark' || (mode === 'system' && systemDark);
+    root.classList.toggle('dark', dark);
+    root.dataset.theme = mode;
+    root.dataset.resolvedTheme = dark ? 'dark' : 'light';
+    root.style.colorScheme = dark ? 'dark' : 'light';
+  })();
+</script>
 </head>
 <body>
 
@@ -255,6 +385,9 @@
 <header class="hero">
   <nav class="container nav">
     <a class="brand" href="#atas">Arraihan Tahta Ainullah</a>
+    <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Tema: Sistem" title="Tema mengikuti perangkat" data-mode="system">
+      <span aria-hidden="true">&#9728;</span><span class="theme-label">Sistem</span>
+    </button>
     <button class="nav-toggle" type="button" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="menu-nav">
       <span></span><span></span><span></span>
     </button>
@@ -651,6 +784,72 @@
 </section>
 
 <footer>&copy; 2026 Arraihan Tahta Ainullah. Dibangun dengan data dan kopi.</footer>
+
+<script>
+  (function () {
+    var KEY = 'tahta-id-portfolio-theme';
+    var root = document.documentElement;
+    var button = document.getElementById('theme-toggle');
+    var media = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+    var order = ['light', 'dark', 'system'];
+    var current = 'system';
+    try { var saved = localStorage.getItem(KEY); if (order.indexOf(saved) !== -1) current = saved; } catch (e) {}
+
+    var labels = { light: 'Terang', dark: 'Gelap', system: 'Sistem' };
+    var icons = { light: '&#9728;', dark: '&#9790;', system: '&#128187;' };
+    var titles = {
+      light: 'Tema terang',
+      dark: 'Tema gelap',
+      system: 'Tema mengikuti laptop/perangkat'
+    };
+
+    function systemDark() { return !!(media && media.matches); }
+
+    function apply(mode) {
+      var dark = mode === 'dark' || (mode === 'system' && systemDark());
+      root.classList.toggle('dark', dark);
+      root.dataset.theme = mode;
+      root.dataset.resolvedTheme = dark ? 'dark' : 'light';
+      root.style.colorScheme = dark ? 'dark' : 'light';
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', dark ? '#0F1B2D' : '#F5F7FA');
+      return dark;
+    }
+
+    function render() {
+      if (!button) return;
+      var label = labels[current] || labels.system;
+      var icon = icons[current] || icons.system;
+      var iconEl = button.querySelector('[aria-hidden="true"]');
+      var labelEl = button.querySelector('.theme-label');
+      if (iconEl) iconEl.innerHTML = icon;
+      if (labelEl) labelEl.textContent = label;
+      button.dataset.mode = current;
+      button.setAttribute('aria-label', 'Tema: ' + label + '. Klik untuk mengubah.');
+      button.removeAttribute('aria-pressed');
+      button.title = titles[current] + ' · klik untuk ganti';
+    }
+
+    apply(current);
+    render();
+
+    if (button) {
+      button.addEventListener('click', function () {
+        var index = order.indexOf(current);
+        current = order[(index + 1) % order.length];
+        try { localStorage.setItem(KEY, current); } catch (e) {}
+        apply(current);
+        render();
+      });
+    }
+
+    if (media) {
+      var onChange = function () { if (current === 'system') { apply('system'); render(); } };
+      if (media.addEventListener) media.addEventListener('change', onChange);
+      else if (media.addListener) media.addListener(onChange);
+    }
+  })();
+</script>
 
 <script>
   (function () {
