@@ -52,7 +52,8 @@
     justify-content: space-between; gap: 16px;
     /* Tetap di atas saat scroll supaya tombol tema tidak perlu scroll ke atas. */
     position: sticky; top: 0; z-index: 100;
-    background: var(--ink);
+    /* Jangan pakai var(--ink) di dark karena --ink jadi putih. Navbar tetap gelap. */
+    background: #0F1B2D;
     border-bottom: 1px solid rgba(36, 57, 90, 0.45);
   }
   /* Pastikan tombol tema selalu ikut terlihat di area sticky. */
@@ -280,7 +281,7 @@
   html.dark ::selection { background: rgba(79, 209, 197, 0.32); color: #F5F7FA; }
 
   html.dark .hero { background: #0A1424; color: #FFFFFF; }
-  html.dark .nav { border-bottom-color: rgba(36, 57, 90, 0.75); }
+  html.dark .nav { background: #0A1424; border-bottom-color: rgba(36, 57, 90, 0.75); }
   html.dark .hero-card { background: #16263D; border-color: #24395A; }
 
   html.dark .section-alt { background: #111E32; border-color: #24395A; }
