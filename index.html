@@ -21,7 +21,7 @@
     --muted-2: #2B3A52;
   }
 
-  html { scroll-behavior: smooth; overflow-x: hidden; }
+  html { scroll-behavior: smooth; overflow-x: hidden; scroll-padding-top: 88px; }
 
   body {
     background: #F5F7FA;
@@ -50,7 +50,13 @@
     padding: 20px 24px;
     display: flex; flex-wrap: wrap; align-items: center;
     justify-content: space-between; gap: 16px;
+    /* Tetap di atas saat scroll supaya tombol tema tidak perlu scroll ke atas. */
+    position: sticky; top: 0; z-index: 100;
+    background: var(--ink);
+    border-bottom: 1px solid rgba(36, 57, 90, 0.45);
   }
+  /* Pastikan tombol tema selalu ikut terlihat di area sticky. */
+  #theme-toggle { flex-shrink: 0; }
   .brand { font-family: 'Sora', sans-serif; font-weight: 700; font-size: 18px; color: #FFFFFF; text-decoration: none; }
   .nav-links { display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 15px; }
   .nav-links a { color: #C9D4E3; text-decoration: none; }
@@ -98,7 +104,7 @@
   .hero-card-caption { font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #9FB3CE; }
 
   /* ---------- SECTION UMUM ---------- */
-  .section { padding: 88px 24px; }
+  .section { padding: 88px 24px; scroll-margin-top: 88px; }
   .section-alt { background: #FFFFFF; border-top: 1px solid #DCE2EA; border-bottom: 1px solid #DCE2EA; }
   .section-title { font-family: 'Sora', sans-serif; font-weight: 700; font-size: 34px; line-height: 1.2; }
 
