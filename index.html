@@ -19,7 +19,7 @@
     --muted-2: #2B3A52;
   }
 
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; overflow-x: hidden; }
 
   body {
     background: #F5F7FA;
@@ -27,9 +27,19 @@
     font-family: 'IBM Plex Sans', system-ui, sans-serif;
     line-height: 1.6;
     min-height: 100vh;
+    overflow-x: hidden;
+    overflow-wrap: break-word;
+    word-break: break-word;
+    hyphens: auto;
   }
 
-  .container { max-width: 1200px; margin: 0 auto; }
+  /* Hindari teks/pill/link melewati batas kolom pada nama panjang & kode. */
+  code, .project-tools, .case-text, .case-label, .project-link, .project-card h3 {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .container { max-width: 1200px; margin: 0 auto; min-width: 0; overflow-wrap: anywhere; }
 
   /* ---------- HERO ---------- */
   .hero { background: var(--ink); color: #FFFFFF; }
@@ -116,23 +126,27 @@
   .projects-wrap { display: flex; flex-direction: column; gap: 40px; }
   .projects-head { display: flex; flex-direction: column; gap: 10px; }
   .projects-sub { font-size: 18px; color: var(--muted); max-width: 640px; }
-  .projects-grid { display: flex; flex-wrap: wrap; gap: 24px; }
+  .projects-grid { display: flex; flex-wrap: wrap; gap: 24px; width: 100%; min-width: 0; }
   .project-card {
-    flex: 1 1 340px; min-width: 0;
+    flex: 1 1 340px; min-width: 0; max-width: 100%;
     background: #FFFFFF; border: 1px solid #DCE2EA; border-radius: 16px;
     padding: 28px; display: flex; flex-direction: column; gap: 18px;
+    overflow-wrap: anywhere; word-break: break-word; hyphens: auto;
   }
-  .project-tools { font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: var(--muted); }
+  .project-card * { min-width: 0; max-width: 100%; }
+  .project-tools { font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: var(--muted); line-height: 1.5; white-space: normal; }
   .project-card h3 { font-family: 'Sora', sans-serif; font-weight: 600; font-size: 22px; line-height: 1.3; }
-  .case-block { display: flex; flex-direction: column; gap: 4px; }
+  .case-block { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
   .case-label { font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: var(--accent); }
-  .case-text { font-size: 16px; color: var(--muted-2); }
+  .case-text { font-size: 16px; color: var(--muted-2); line-height: 1.65; max-width: 100%; overflow-wrap: anywhere; word-break: break-word; hyphens: auto; }
+  .case-text code, .project-tools code { white-space: normal; }
   .project-link {
     margin-top: auto; display: inline-flex; align-items: center; min-height: 44px;
-    color: var(--accent); font-weight: 600; text-decoration: none;
+    color: var(--accent); font-weight: 600; text-decoration: none; max-width: 100%;
+    overflow-wrap: anywhere; word-break: break-word;
   }
   .project-link:hover { text-decoration: underline; }
-  .project-links { margin-top: auto; display: flex; flex-wrap: wrap; gap: 4px 24px; }
+  .project-links { margin-top: auto; display: flex; flex-wrap: wrap; gap: 4px 24px; min-width: 0; align-items: flex-start; }
   .project-links .project-link { margin-top: 0; }
 
   /* ---------- PENGALAMAN & PENDIDIKAN ---------- */
@@ -208,7 +222,7 @@
     .projects-wrap { gap: 32px; }
     .projects-sub { font-size: 16px; }
     .projects-grid { gap: 20px; }
-    .project-card { padding: 22px; }
+    .project-card { padding: 22px; flex-basis: 100%; }
     .project-card h3 { font-size: 20px; }
     .case-text { font-size: 15px; }
 
