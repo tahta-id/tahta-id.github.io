@@ -412,23 +412,170 @@
       </article>
 
       <article class="project-card">
-        <div class="project-tools">Python &middot; Google Colab &middot; Jupyter Notebook &middot; Machine Learning &middot; Computer Vision</div>
-        <h3>Project Google Colab — Notebook Eksperimen ML &amp; Computer Vision</h3>
-        <div class="case-block">
-          <div class="case-label">MASALAH</div>
-          <p class="case-text">Pembelajaran dan eksperimen model perlu cepat dijalankan tanpa setup Python lokal, dengan contoh data nyata yang bisa dibandingkan langsung.</p>
-        </div>
-        <div class="case-block">
-          <div class="case-label">PROSES</div>
-          <p class="case-text">Repo ini mengumpulkan notebook <code>.ipynb</code> Google Colab/Jupyter untuk eksperimen machine learning dan computer vision. Contoh notebook: <code>Klasifikasi_Multikelas_&amp;_Evaluasi_Komprehensif.ipynb</code>, <code>5_Dataset_dengan_7_Model.ipynb</code>, <code>Fire_Detection_Dataset.ipynb</code>, <code>EVALUASI_OCR.ipynb</code>, <code>Aptos_2019.ipynb</code>, <code>breast_ultrasound_images_dataset.ipynb</code>, <code>chest_xray_pneumonia.ipynb</code>, <code>eurosat_sentinel2.ipynb</code>, <code>face_mask_dataset.ipynb</code>, <code>gtsrb_german_traffic_sign.ipynb</code>, <code>ham10000.ipynb</code>, <code>pcb_defect_dataset.ipynb</code>, <code>trashnet.ipynb</code>, <code>Jurnal.ipynb</code>.</p>
-        </div>
-        <div class="case-block">
-          <div class="case-label">HASIL</div>
-          <p class="case-text">Koleksi notebook siap dibuka di Google Colab/Jupyter. Isi notebook mengikuti masing-masing eksperimen; tidak menambahkan klaim metrik tanpa sumber. Repo GitHub terhubung langsung.</p>
-        </div>
+        <div class="project-tools">Python · Google Colab · Jupyter · datasets · scikit-learn · sklearn-crfsuite</div>
+        <h3>5 Dataset dengan 7 Model</h3>
+        <div class="case-block"><div class="case-label">MASALAH</div><p class="case-text">Membandingkan performa 7 model machine learning pada 5 dataset berbeda.</p></div>
+        <div class="case-block"><div class="case-label">PROSES</div><p class="case-text">Notebook <code>5_Dataset_dengan_7_Model.ipynb</code>: setup library, memuat dataset (termasuk contoh IMDB Reviews &amp; Twitter Sentiment140), <code>datasets</code>, <code>sklearn-crfsuite</code>, preprocessing, pelatihan, dan evaluasi.</p></div>
+        <div class="case-block"><div class="case-label">HASIL</div><p class="case-text">Notebook siap dijalankan; metrik mengikuti output cell. Tidak menambahkan angka akurasi tanpa sumber.</p></div>
         <div class="project-links">
-          <a class="project-link" href="https://github.com/tahta-id/Project-Google-Colab" target="_blank" rel="noopener">Kode di GitHub &rarr;</a>
-          <a class="project-link" href="https://colab.research.google.com/github/tahta-id/Project-Google-Colab/blob/main/Klasifikasi_Multikelas_%26_Evaluasi_Komprehensif.ipynb" target="_blank" rel="noopener">Buka contoh di Colab &rarr;</a>
+          <a class="project-link" href="https://github.com/tahta-id/Project-Google-Colab/blob/main/5_Dataset_dengan_7_Model.ipynb" target="_blank" rel="noopener">GitHub &rarr;</a>
+          <a class="project-link" href="https://colab.research.google.com/github/tahta-id/Project-Google-Colab/blob/main/5_Dataset_dengan_7_Model.ipynb" target="_blank" rel="noopener">Colab &rarr;</a>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div class="project-tools">Python · Google Colab · TensorFlow Keras · EfficientNetB0 · OpenCV · KaggleHub</div>
+        <h3>APTOS 2019 — Deteksi Retinopati Diabetik</h3>
+        <div class="case-block"><div class="case-label">MASALAH</div><p class="case-text">Klasifikasi citra retina pada dataset APTOS 2019 dengan label <code>diagnosis</code>.</p></div>
+        <div class="case-block"><div class="case-label">PROSES</div><p class="case-text">Notebook <code>Aptos_2019.ipynb</code>: unduh <code>mariaherrerot/aptos2019</code>, matching gambar CSV, <code>EfficientNetB0</code>, <code>ImageDataGenerator</code>, train/test split, classification report + confusion matrix.</p></div>
+        <div class="case-block"><div class="case-label">HASIL</div><p class="case-text">Pipeline computer vision siap dijalankan; hasil model mengikuti output notebook.</p></div>
+        <div class="project-links">
+          <a class="project-link" href="https://github.com/tahta-id/Project-Google-Colab/blob/main/Aptos_2019.ipynb" target="_blank" rel="noopener">GitHub &rarr;</a>
+          <a class="project-link" href="https://colab.research.google.com/github/tahta-id/Project-Google-Colab/blob/main/Aptos_2019.ipynb" target="_blank" rel="noopener">Colab &rarr;</a>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div class="project-tools">Python · Google Colab · EasyOCR · OpenCV · scikit-image · Levenshtein · NLTK</div>
+        <h3>Evaluasi OCR</h3>
+        <div class="case-block"><div class="case-label">MASALAH</div><p class="case-text">Menilai kualitas OCR dengan mempersiapkan citra dan membandingkan teks hasil OCR terhadap referensi.</p></div>
+        <div class="case-block"><div class="case-label">PROSES</div><p class="case-text">Notebook <code>EVALUASI_OCR.ipynb</code>: OpenCV, `skimage.transform.hough_line`, `easyocr`, `Levenshtein`, `nltk`, preprocessing/OCR, dan evaluasi teks.</p></div>
+        <div class="case-block"><div class="case-label">HASIL</div><p class="case-text">Pipeline evaluasi OCR siap dijalankan; metrik ada di output notebook.</p></div>
+        <div class="project-links">
+          <a class="project-link" href="https://github.com/tahta-id/Project-Google-Colab/blob/main/EVALUASI_OCR.ipynb" target="_blank" rel="noopener">GitHub &rarr;</a>
+          <a class="project-link" href="https://colab.research.google.com/github/tahta-id/Project-Google-Colab/blob/main/EVALUASI_OCR.ipynb" target="_blank" rel="noopener">Colab &rarr;</a>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div class="project-tools">Python · Google Colab · TensorFlow Keras · OpenCV · KaggleHub</div>
+        <h3>Deteksi Api — Fire Detection</h3>
+        <div class="case-block"><div class="case-label">MASALAH</div><p class="case-text">Klasifikasi citra api vs non-api dari dataset Kaggle.</p></div>
+        <div class="case-block"><div class="case-label">PROSES</div><p class="case-text">Notebook <code>Fire_Detection_Dataset.ipynb</code>: `kagglehub.dataset_download("atulyakumar98/test-dataset")`, kelas folder (mis. Fire/Non_Fire), preprocessing OpenCV, Keras, classification report + confusion matrix.</p></div>
+        <div class="case-block"><div class="case-label">HASIL</div><p class="case-text">Model deteksi api siap dijalankan; hasil numerik mengikuti output cell.</p></div>
+        <div class="project-links">
+          <a class="project-link" href="https://github.com/tahta-id/Project-Google-Colab/blob/main/Fire_Detection_Dataset.ipynb" target="_blank" rel="noopener">GitHub &rarr;</a>
+          <a class="project-link" href="https://colab.research.google.com/github/tahta-id/Project-Google-Colab/blob/main/Fire_Detection_Dataset.ipynb" target="_blank" rel="noopener">Colab &rarr;</a>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div class="project-tools">Python · Google Colab · TF-IDF · BM25 · BERT · FAISS HNSW · Sastrawi · NLTK</div>
+        <h3>Information Retrieval Jurnal: TF-IDF vs BM25 vs BERT + ANN</h3>
+        <div class="case-block"><div class="case-label">MASALAH</div><p class="case-text">Membandingkan ranking/retrieval jurnal ilmiah dengan sparse, probabilistic, dan dense retrieval.</p></div>
+        <div class="case-block"><div class="case-label">PROSES</div><p class="case-text">Notebook <code>Jurnal.ipynb</code>: dataset 100 jurnal (`year`, `title`, `authors`, `abstract`, `abstract_clean`), preprocessing/lemmatization, TF-IDF + cosine, BM25, BERT + FAISS HNSW ANN, top-k; `Sastrawi`, `nltk`, `rank_bm25`, `sentence-transformers`, `faiss-cpu`.</p></div>
+        <div class="case-block"><div class="case-label">HASIL</div><p class="case-text">Perbandingan ranking &amp; visualisasi relevansi per metode siap dijalankan.</p></div>
+        <div class="project-links">
+          <a class="project-link" href="https://github.com/tahta-id/Project-Google-Colab/blob/main/Jurnal.ipynb" target="_blank" rel="noopener">GitHub &rarr;</a>
+          <a class="project-link" href="https://colab.research.google.com/github/tahta-id/Project-Google-Colab/blob/main/Jurnal.ipynb" target="_blank" rel="noopener">Colab &rarr;</a>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div class="project-tools">Python · Google Colab · scikit-learn · StandardScaler · CV · Robustness</div>
+        <h3>Klasifikasi Multikelas &amp; Evaluasi Komprehensif</h3>
+        <div class="case-block"><div class="case-label">MASALAH</div><p class="case-text">Klasifikasi multikelas + evaluasi komprehensif pada 5 dataset dengan 5 model.</p></div>
+        <div class="case-block"><div class="case-label">PROSES</div><p class="case-text">Notebook `Klasifikasi_Multikelas_&amp;_Evaluasi_Komprehensif.ipynb`: Iris, Student Performance, Customer Segmentation, Mobile Classification, Seeds; Random Forest, Logistic Regression, SVM, Decision Tree, Neural Network MLP; StandardScaler; split 70/15/15; 5-fold CV; noise robustness; latency/throughput; CPU/memory.</p></div>
+        <div class="case-block"><div class="case-label">HASIL</div><p class="case-text">Visualisasi perbandingan model + 8 metrik siap dijalankan; tidak menambahkan klaim metrik tanpa output sumber.</p></div>
+        <div class="project-links">
+          <a class="project-link" href="https://github.com/tahta-id/Project-Google-Colab/blob/main/Klasifikasi_Multikelas_%26_Evaluasi_Komprehensif.ipynb" target="_blank" rel="noopener">GitHub &rarr;</a>
+          <a class="project-link" href="https://colab.research.google.com/github/tahta-id/Project-Google-Colab/blob/main/Klasifikasi_Multikelas_%26_Evaluasi_Komprehensif.ipynb" target="_blank" rel="noopener">Colab &rarr;</a>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div class="project-tools">Python · Google Colab · TensorFlow Keras · EfficientNetB0 · OpenCV · KaggleHub</div>
+        <h3>Breast Ultrasound Images</h3>
+        <div class="case-block"><div class="case-label">MASALAH</div><p class="case-text">Klasifikasi citra USG payudara 3 kelas: `benign`, `malignant`, `normal`.</p></div>
+        <div class="case-block"><div class="case-label">PROSES</div><p class="case-text">Notebook `breast_ultrasound_images_dataset.ipynb`: `sabahesaraki/breast-ultrasound-images-dataset`, filter `_mask`, OpenCV, `EfficientNetB0`, `ImageDataGenerator`, confusion matrix.</p></div>
+        <div class="case-block"><div class="case-label">HASIL</div><p class="case-text">Pipeline klasifikasi USG siap dijalankan; metrik mengikuti output notebook.</p></div>
+        <div class="project-links">
+          <a class="project-link" href="https://github.com/tahta-id/Project-Google-Colab/blob/main/breast_ultrasound_images_dataset.ipynb" target="_blank" rel="noopener">GitHub &rarr;</a>
+          <a class="project-link" href="https://colab.research.google.com/github/tahta-id/Project-Google-Colab/blob/main/breast_ultrasound_images_dataset.ipynb" target="_blank" rel="noopener">Colab &rarr;</a>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div class="project-tools">Python · Google Colab · TensorFlow Keras · OpenCV · KaggleHub</div>
+        <h3>Chest X-Ray Pneumonia</h3>
+        <div class="case-block"><div class="case-label">MASALAH</div><p class="case-text">Klasifikasi radiograf dada `NORMAL` vs `PNEUMONIA`.</p></div>
+        <div class="case-block"><div class="case-label">PROSES</div><p class="case-text">Notebook `chest_xray_pneumonia.ipynb`: `paultimothymooney/chest-xray-pneumonia`, struktur `train/val/test`, preprocessing OpenCV (Sobel, Otsu, morfologi), Keras `ImageDataGenerator`, classification report + confusion matrix.</p></div>
+        <div class="case-block"><div class="case-label">HASIL</div><p class="case-text">Model pneumonia siap dijalankan; hasil numerik ada di output notebook.</p></div>
+        <div class="project-links">
+          <a class="project-link" href="https://github.com/tahta-id/Project-Google-Colab/blob/main/chest_xray_pneumonia.ipynb" target="_blank" rel="noopener">GitHub &rarr;</a>
+          <a class="project-link" href="https://colab.research.google.com/github/tahta-id/Project-Google-Colab/blob/main/chest_xray_pneumonia.ipynb" target="_blank" rel="noopener">Colab &rarr;</a>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div class="project-tools">Python · Google Colab · TensorFlow Keras · OpenCV · KaggleHub</div>
+        <h3>EuroSAT Sentinel-2</h3>
+        <div class="case-block"><div class="case-label">MASALAH</div><p class="case-text">Klasifikasi tutupan lahan dari citra satelit Sentinel-2.</p></div>
+        <div class="case-block"><div class="case-label">PROSES</div><p class="case-text">Notebook `eurosat_sentinel2.ipynb`: `raoofnaushad/eurosat-sentinel2-dataset`, penajaman + Sobel, Keras, train/test split, classification report + confusion matrix.</p></div>
+        <div class="case-block"><div class="case-label">HASIL</div><p class="case-text">Model klasifikasi lahan siap dijalankan; metrik mengikuti output notebook.</p></div>
+        <div class="project-links">
+          <a class="project-link" href="https://github.com/tahta-id/Project-Google-Colab/blob/main/eurosat_sentinel2.ipynb" target="_blank" rel="noopener">GitHub &rarr;</a>
+          <a class="project-link" href="https://colab.research.google.com/github/tahta-id/Project-Google-Colab/blob/main/eurosat_sentinel2.ipynb" target="_blank" rel="noopener">Colab &rarr;</a>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div class="project-tools">Python · Google Colab · TensorFlow Keras · EfficientNetB0 · OpenCV · KaggleHub</div>
+        <h3>Face Mask Dataset</h3>
+        <div class="case-block"><div class="case-label">MASALAH</div><p class="case-text">Klasifikasi wajah `with_mask` vs `without_mask`.</p></div>
+        <div class="case-block"><div class="case-label">PROSES</div><p class="case-text">Notebook `face_mask_dataset.ipynb`: `omkargurav/face-mask-dataset`, scan png/jpg/jpeg, `EfficientNetB0`, `ImageDataGenerator`, `ConfusionMatrixDisplay`.</p></div>
+        <div class="case-block"><div class="case-label">HASIL</div><p class="case-text">Model deteksi masker siap dijalankan; hasil numerik ada di output cell.</p></div>
+        <div class="project-links">
+          <a class="project-link" href="https://github.com/tahta-id/Project-Google-Colab/blob/main/face_mask_dataset.ipynb" target="_blank" rel="noopener">GitHub &rarr;</a>
+          <a class="project-link" href="https://colab.research.google.com/github/tahta-id/Project-Google-Colab/blob/main/face_mask_dataset.ipynb" target="_blank" rel="noopener">Colab &rarr;</a>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div class="project-tools">Python · Google Colab · TensorFlow Keras · EfficientNetB0 · OpenCV · KaggleHub</div>
+        <h3>GTSRB German Traffic Sign</h3>
+        <div class="case-block"><div class="case-label">MASALAH</div><p class="case-text">Klasifikasi rambu lalu lintas Jerman multi-kelas (`ClassId`).</p></div>
+        <div class="case-block"><div class="case-label">PROSES</div><p class="case-text">Notebook `gtsrb_german_traffic_sign.ipynb`: `meowmeowmeowmeowmeow/gtsrb-german-traffic-sign`, `Train.csv`, matching gambar `Path`, `EfficientNetB0`, confusion matrix.</p></div>
+        <div class="case-block"><div class="case-label">HASIL</div><p class="case-text">Model klasifikasi rambu siap dijalankan; metrik mengikuti output notebook.</p></div>
+        <div class="project-links">
+          <a class="project-link" href="https://github.com/tahta-id/Project-Google-Colab/blob/main/gtsrb_german_traffic_sign.ipynb" target="_blank" rel="noopener">GitHub &rarr;</a>
+          <a class="project-link" href="https://colab.research.google.com/github/tahta-id/Project-Google-Colab/blob/main/gtsrb_german_traffic_sign.ipynb" target="_blank" rel="noopener">Colab &rarr;</a>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div class="project-tools">Python · Google Colab · TensorFlow Keras · EfficientNetB0 · OpenCV · KaggleHub</div>
+        <h3>HAM10000 Skin Cancer MNIST</h3>
+        <div class="case-block"><div class="case-label">MASALAH</div><p class="case-text">Klasifikasi lesi kulit dari HAM10000 (`dx`).</p></div>
+        <div class="case-block"><div class="case-label">PROSES</div><p class="case-text">Notebook `ham10000.ipynb`: `kmader/skin-cancer-mnist-ham10000`, metadata `image_id`, matching gambar, preprocessing, `EfficientNetB0`, confusion matrix.</p></div>
+        <div class="case-block"><div class="case-label">HASIL</div><p class="case-text">Pipeline klasifikasi kulit siap dijalankan; hasil numerik ada di output notebook.</p></div>
+        <div class="project-links">
+          <a class="project-link" href="https://github.com/tahta-id/Project-Google-Colab/blob/main/ham10000.ipynb" target="_blank" rel="noopener">GitHub &rarr;</a>
+          <a class="project-link" href="https://colab.research.google.com/github/tahta-id/Project-Google-Colab/blob/main/ham10000.ipynb" target="_blank" rel="noopener">Colab &rarr;</a>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div class="project-tools">Python · Google Colab · TensorFlow Keras · EfficientNetB0 · OpenCV · KaggleHub</div>
+        <h3>PCB Defect Dataset</h3>
+        <div class="case-block"><div class="case-label">MASALAH</div><p class="case-text">Klasifikasi defect PCB dari folder kategori.</p></div>
+        <div class="case-block"><div class="case-label">PROSES</div><p class="case-text">Notebook `pcb_defect_dataset.ipynb`: `norbertelter/pcb-defect-dataset`, kelas folder + filter >5 sampel, preprocessing, `EfficientNetB0`, `ConfusionMatrixDisplay`.</p></div>
+        <div class="case-block"><div class="case-label">HASIL</div><p class="case-text">Model klasifikasi defect siap dijalankan; metrik mengikuti output cell.</p></div>
+        <div class="project-links">
+          <a class="project-link" href="https://github.com/tahta-id/Project-Google-Colab/blob/main/pcb_defect_dataset.ipynb" target="_blank" rel="noopener">GitHub &rarr;</a>
+          <a class="project-link" href="https://colab.research.google.com/github/tahta-id/Project-Google-Colab/blob/main/pcb_defect_dataset.ipynb" target="_blank" rel="noopener">Colab &rarr;</a>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div class="project-tools">Python · Google Colab · TensorFlow Keras · EfficientNetB0 · OpenCV · KaggleHub</div>
+        <h3>TrashNet</h3>
+        <div class="case-block"><div class="case-label">MASALAH</div><p class="case-text">Klasifikasi sampah dari kategori TrashNet.</p></div>
+        <div class="case-block"><div class="case-label">PROSES</div><p class="case-text">Notebook `trashnet.ipynb`: `feyzazkefe/trashnet`, kelas folder + filter >5, `TF_CPP_MIN_LOG_LEVEL`, memory growth, `EfficientNetB0`, confusion matrix.</p></div>
+        <div class="case-block"><div class="case-label">HASIL</div><p class="case-text">Model klasifikasi sampah siap dijalankan; hasil numerik ada di output notebook.</p></div>
+        <div class="project-links">
+          <a class="project-link" href="https://github.com/tahta-id/Project-Google-Colab/blob/main/trashnet.ipynb" target="_blank" rel="noopener">GitHub &rarr;</a>
+          <a class="project-link" href="https://colab.research.google.com/github/tahta-id/Project-Google-Colab/blob/main/trashnet.ipynb" target="_blank" rel="noopener">Colab &rarr;</a>
         </div>
       </article>
 
