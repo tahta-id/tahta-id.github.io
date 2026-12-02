@@ -102,6 +102,7 @@
     padding: 28px; display: flex; flex-direction: column; gap: 16px;
   }
   .hero-card svg { display: block; width: 100%; }
+  .hero-anim { display: block; width: 100%; height: auto; }
   .hero-card-caption { font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #9FB3CE; }
 
   /* ---------- SECTION UMUM ---------- */
@@ -119,6 +120,7 @@
   .about-text { flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 18px; }
   .about-text p { font-size: 18px; color: var(--muted-2); }
   .about-text .meta { font-size: 16px; color: var(--muted); }
+  .about-pipeline { flex: 1 1 100%; display: block; width: 100%; max-width: 900px; height: auto; margin: 0 auto; }
 
   /* ---------- KEAHLIAN ---------- */
   .skills-wrap { display: flex; flex-direction: column; gap: 40px; }
@@ -141,6 +143,7 @@
     background: #FFFFFF; border: 1px solid #DCE2EA; border-radius: 16px;
     padding: 28px; display: flex; flex-direction: column; gap: 18px;
     overflow-wrap: anywhere; word-break: break-word; hyphens: auto;
+    align-self: flex-start;
   }
   .project-card * { min-width: 0; max-width: 100%; }
   .project-tools { font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: var(--muted); line-height: 1.5; white-space: normal; }
@@ -157,6 +160,13 @@
   .project-link:hover { text-decoration: underline; }
   .project-links { margin-top: auto; display: flex; flex-wrap: wrap; gap: 4px 24px; min-width: 0; align-items: flex-start; }
   .project-links .project-link { margin-top: 0; }
+  .project-points { list-style: none; display: flex; flex-direction: column; gap: 8px; padding: 0; }
+  .project-points li { position: relative; padding-left: 18px; font-size: 15px; line-height: 1.6; color: var(--muted-2); }
+  .project-points li::before {
+    content: ""; position: absolute; left: 0; top: .62em;
+    width: 6px; height: 6px; border-radius: 50%; background: var(--accent);
+  }
+  .project-points code { white-space: normal; }
 
   /* ---------- PENGALAMAN & PENDIDIKAN ---------- */
   .exp-wrap { display: flex; flex-direction: column; gap: 40px; }
@@ -182,6 +192,25 @@
   footer {
     padding: 24px; background: #0A1424; color: #9FB3CE;
     font-family: 'IBM Plex Mono', monospace; font-size: 13px; text-align: center;
+  }
+
+  /* ---------- ANIMASI SAAT SCROLL ---------- */
+  html.js :is(.about-photo, .about-text, .about-pipeline, .skills-wrap > .section-title, .skill-group, .projects-head, .project-card, .exp-wrap > .section-title, .exp-row, .contact-inner) {
+    opacity: 0;
+    transform: translateY(clamp(14px, 2.2vw, 24px));
+    transition: opacity .65s ease, transform .65s cubic-bezier(.22, .61, .36, 1);
+    transition-delay: var(--reveal-delay, 0s);
+  }
+  html.js :is(.about-photo, .about-text, .about-pipeline, .skills-wrap > .section-title, .skill-group, .projects-head, .project-card, .exp-wrap > .section-title, .exp-row, .contact-inner).is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html.js :is(.about-photo, .about-text, .about-pipeline, .skills-wrap > .section-title, .skill-group, .projects-head, .project-card, .exp-wrap > .section-title, .exp-row, .contact-inner) {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
   }
 
   /* ---------- RESPONSIF: TABLET KECIL & PONSEL (<= 640px) ---------- */
@@ -231,9 +260,10 @@
     .projects-wrap { gap: 32px; }
     .projects-sub { font-size: 16px; }
     .projects-grid { gap: 20px; }
-    .project-card { padding: 22px; flex-basis: 100%; }
+    .project-card { padding: 22px; flex-basis: 100%; gap: 14px; }
     .project-card h3 { font-size: 20px; }
     .case-text { font-size: 15px; }
+    .project-points li { font-size: 14px; }
 
     /* Pengalaman */
     .exp-wrap { gap: 32px; }
@@ -291,9 +321,12 @@
   html.dark .project-tools { color: #C9D4E3; }
   html.dark .project-link { color: #7FDDE5; }
   html.dark .projects-sub { color: #C9D4E3; }
+  html.dark .project-points li { color: #E2E8F0; }
+  html.dark .project-points li::before { background: #7FDDE5; }
 
   html.dark .pill { background: #1E2F48; border-color: #2C3F5C; color: #F5F7FA; }
   html.dark .about-photo { background: #1E2F48; border-color: #2C3F5C; }
+  html.dark .about-pipeline { background: #F5F7FA; border-radius: 16px; }
   html.dark .about-text p { color: #E2E8F0; }
   html.dark .about-text .meta { color: #C9D4E3; }
 
@@ -347,6 +380,8 @@
     .project-card h3 { font-size: 19px; }
     .project-tools { font-size: 12px; }
     .case-text { font-size: 14px; line-height: 1.6; }
+    .project-points { gap: 6px; }
+    .project-points li { font-size: 14px; line-height: 1.55; padding-left: 16px; }
     .project-links { gap: 6px 12px; }
     .project-link { min-height: 42px; }
 
@@ -375,6 +410,7 @@
   (function () {
     var KEY = 'tahta-id-portfolio-theme';
     var root = document.documentElement;
+    root.classList.add('js');
     var mode = 'system';
     try { var saved = localStorage.getItem(KEY); if (saved === 'light' || saved === 'dark' || saved === 'system') mode = saved; } catch (e) {}
     var systemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
@@ -417,18 +453,7 @@
       </div>
     </div>
     <div class="hero-card">
-      <svg viewBox="0 0 360 220" width="100%" role="img" aria-label="Ilustrasi grafik batang dengan garis tren naik">
-        <line x1="10" y1="200" x2="350" y2="200" stroke="#3A5378" stroke-width="2"></line>
-        <rect x="20" y="140" width="34" height="60" rx="4" fill="#2A4468"></rect>
-        <rect x="70" y="105" width="34" height="95" rx="4" fill="#2A4468"></rect>
-        <rect x="120" y="120" width="34" height="80" rx="4" fill="#2A4468"></rect>
-        <rect x="170" y="70" width="34" height="130" rx="4" fill="#2A4468"></rect>
-        <rect x="220" y="90" width="34" height="110" rx="4" fill="#2A4468"></rect>
-        <rect x="270" y="40" width="34" height="160" rx="4" fill="#7FDDE5"></rect>
-        <polyline points="37,130 87,95 137,110 187,60 237,80 287,30" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></polyline>
-        <circle cx="287" cy="30" r="6" fill="#FFFFFF"></circle>
-      </svg>
-      <div class="hero-card-caption">// dari data mentah ke insight</div>
+      <img class="hero-anim" src="assets/animasi/hero-cluster.svg" alt="Animasi K-Means: titik data abu-abu berkumpul menjadi empat cluster berwarna lalu menyebar lagi" width="800" height="500">
     </div>
   </div>
 </header>
@@ -443,6 +468,7 @@
       <p>Saya selalu mulai dari pertanyaan bisnis sebelum menyentuh data, lalu menutup setiap analisis dengan kesimpulan yang bisa dipertanggungjawabkan dan rekomendasi yang bisa langsung dijalankan — bukan berhenti di grafik.</p>
       <p class="meta">Lokasi: Pekanbaru, Riau &middot; Terbuka untuk: full-time / freelance / remote</p>
     </div>
+    <img class="about-pipeline" src="assets/animasi/pipeline-ml.svg" alt="Animasi pipeline machine learning enam langkah: data mentah, cleaning, fitur, model, evaluasi, insight" width="900" height="220">
   </div>
 </section>
 
@@ -504,7 +530,7 @@
   <div class="container projects-wrap">
     <div class="projects-head">
       <h2 class="section-title">Proyek pilihan</h2>
-      <p class="projects-sub">Setiap proyek ditulis sebagai studi kasus: masalah, proses, lalu hasil.</p>
+      <p class="projects-sub">Studi kasus pilihan dan eksperimen notebook dalam poin-poin ringkas.</p>
     </div>
     <div class="projects-grid">
 
@@ -568,9 +594,11 @@
       <article class="project-card">
         <div class="project-tools">Python · Google Colab · Jupyter · datasets · scikit-learn · sklearn-crfsuite</div>
         <h3>5 Dataset dengan 7 Model</h3>
-        <div class="case-block"><div class="case-label">MASALAH</div><p class="case-text">Membandingkan performa 7 model machine learning pada 5 dataset berbeda.</p></div>
-        <div class="case-block"><div class="case-label">PROSES</div><p class="case-text">Notebook <code>5_Dataset_dengan_7_Model.ipynb</code>: setup library, memuat dataset (termasuk contoh IMDB Reviews &amp; Twitter Sentiment140), <code>datasets</code>, <code>sklearn-crfsuite</code>, preprocessing, pelatihan, dan evaluasi.</p></div>
-        <div class="case-block"><div class="case-label">HASIL</div><p class="case-text">Notebook siap dijalankan; metrik mengikuti output cell. Tidak menambahkan angka akurasi tanpa sumber.</p></div>
+        <ul class="project-points">
+          <li>Membandingkan 7 model machine learning pada 5 dataset, termasuk IMDB Reviews dan Twitter Sentiment140.</li>
+          <li>Satu notebook untuk memuat data, preprocessing, pelatihan, dan evaluasi.</li>
+          <li>Metrik mengikuti output cell; tersedia tautan GitHub dan Colab.</li>
+        </ul>
         <div class="project-links">
           <a class="project-link" href="https://github.com/tahta-id/Project-Google-Colab/blob/main/5_Dataset_dengan_7_Model.ipynb" target="_blank" rel="noopener">GitHub &rarr;</a>
           <a class="project-link" href="https://colab.research.google.com/github/tahta-id/Project-Google-Colab/blob/main/5_Dataset_dengan_7_Model.ipynb" target="_blank" rel="noopener">Colab &rarr;</a>
@@ -580,9 +608,11 @@
       <article class="project-card">
         <div class="project-tools">Python · Google Colab · TensorFlow Keras · EfficientNetB0 · OpenCV · KaggleHub</div>
         <h3>APTOS 2019 — Deteksi Retinopati Diabetik</h3>
-        <div class="case-block"><div class="case-label">MASALAH</div><p class="case-text">Klasifikasi citra retina pada dataset APTOS 2019 dengan label <code>diagnosis</code>.</p></div>
-        <div class="case-block"><div class="case-label">PROSES</div><p class="case-text">Notebook <code>Aptos_2019.ipynb</code>: unduh <code>mariaherrerot/aptos2019</code>, matching gambar CSV, <code>EfficientNetB0</code>, <code>ImageDataGenerator</code>, train/test split, classification report + confusion matrix.</p></div>
-        <div class="case-block"><div class="case-label">HASIL</div><p class="case-text">Pipeline computer vision siap dijalankan; hasil model mengikuti output notebook.</p></div>
+        <ul class="project-points">
+          <li>Klasifikasi citra retina APTOS 2019 dengan label <code>diagnosis</code>.</li>
+          <li>EfficientNetB0 dan ImageDataGenerator; gambar dicocokkan dengan metadata CSV.</li>
+          <li>Output: classification report dan confusion matrix.</li>
+        </ul>
         <div class="project-links">
           <a class="project-link" href="https://github.com/tahta-id/Project-Google-Colab/blob/main/Aptos_2019.ipynb" target="_blank" rel="noopener">GitHub &rarr;</a>
           <a class="project-link" href="https://colab.research.google.com/github/tahta-id/Project-Google-Colab/blob/main/Aptos_2019.ipynb" target="_blank" rel="noopener">Colab &rarr;</a>
@@ -592,9 +622,11 @@
       <article class="project-card">
         <div class="project-tools">Python · Google Colab · EasyOCR · OpenCV · scikit-image · Levenshtein · NLTK</div>
         <h3>Evaluasi OCR</h3>
-        <div class="case-block"><div class="case-label">MASALAH</div><p class="case-text">Menilai kualitas OCR dengan mempersiapkan citra dan membandingkan teks hasil OCR terhadap referensi.</p></div>
-        <div class="case-block"><div class="case-label">PROSES</div><p class="case-text">Notebook <code>EVALUASI_OCR.ipynb</code>: OpenCV, `skimage.transform.hough_line`, `easyocr`, `Levenshtein`, `nltk`, preprocessing/OCR, dan evaluasi teks.</p></div>
-        <div class="case-block"><div class="case-label">HASIL</div><p class="case-text">Pipeline evaluasi OCR siap dijalankan; metrik ada di output notebook.</p></div>
+        <ul class="project-points">
+          <li>Mengukur kualitas OCR terhadap teks referensi.</li>
+          <li>Preprocessing OpenCV + Hough line, OCR EasyOCR, kemiripan Levenshtein.</li>
+          <li>Hasil evaluasi tersedia di output notebook.</li>
+        </ul>
         <div class="project-links">
           <a class="project-link" href="https://github.com/tahta-id/Project-Google-Colab/blob/main/EVALUASI_OCR.ipynb" target="_blank" rel="noopener">GitHub &rarr;</a>
           <a class="project-link" href="https://colab.research.google.com/github/tahta-id/Project-Google-Colab/blob/main/EVALUASI_OCR.ipynb" target="_blank" rel="noopener">Colab &rarr;</a>
@@ -604,9 +636,11 @@
       <article class="project-card">
         <div class="project-tools">Python · Google Colab · TensorFlow Keras · OpenCV · KaggleHub</div>
         <h3>Deteksi Api — Fire Detection</h3>
-        <div class="case-block"><div class="case-label">MASALAH</div><p class="case-text">Klasifikasi citra api vs non-api dari dataset Kaggle.</p></div>
-        <div class="case-block"><div class="case-label">PROSES</div><p class="case-text">Notebook <code>Fire_Detection_Dataset.ipynb</code>: `kagglehub.dataset_download("atulyakumar98/test-dataset")`, kelas folder (mis. Fire/Non_Fire), preprocessing OpenCV, Keras, classification report + confusion matrix.</p></div>
-        <div class="case-block"><div class="case-label">HASIL</div><p class="case-text">Model deteksi api siap dijalankan; hasil numerik mengikuti output cell.</p></div>
+        <ul class="project-points">
+          <li>Klasifikasi citra api vs non-api dari dataset Kaggle.</li>
+          <li>Preprocessing OpenCV + Keras; label dibaca dari struktur folder.</li>
+          <li>Output: classification report dan confusion matrix.</li>
+        </ul>
         <div class="project-links">
           <a class="project-link" href="https://github.com/tahta-id/Project-Google-Colab/blob/main/Fire_Detection_Dataset.ipynb" target="_blank" rel="noopener">GitHub &rarr;</a>
           <a class="project-link" href="https://colab.research.google.com/github/tahta-id/Project-Google-Colab/blob/main/Fire_Detection_Dataset.ipynb" target="_blank" rel="noopener">Colab &rarr;</a>
@@ -628,9 +662,11 @@
       <article class="project-card">
         <div class="project-tools">Python · Google Colab · scikit-learn · StandardScaler · CV · Robustness</div>
         <h3>Klasifikasi Multikelas &amp; Evaluasi Komprehensif</h3>
-        <div class="case-block"><div class="case-label">MASALAH</div><p class="case-text">Klasifikasi multikelas + evaluasi komprehensif pada 5 dataset dengan 5 model.</p></div>
-        <div class="case-block"><div class="case-label">PROSES</div><p class="case-text">Notebook `Klasifikasi_Multikelas_&amp;_Evaluasi_Komprehensif.ipynb`: Iris, Student Performance, Customer Segmentation, Mobile Classification, Seeds; Random Forest, Logistic Regression, SVM, Decision Tree, Neural Network MLP; StandardScaler; split 70/15/15; 5-fold CV; noise robustness; latency/throughput; CPU/memory.</p></div>
-        <div class="case-block"><div class="case-label">HASIL</div><p class="case-text">Visualisasi perbandingan model + 8 metrik siap dijalankan; tidak menambahkan klaim metrik tanpa output sumber.</p></div>
+        <ul class="project-points">
+          <li>5 dataset: Iris, Student Performance, Customer Segmentation, Mobile Classification, Seeds.</li>
+          <li>5 model: Random Forest, Logistic Regression, SVM, Decision Tree, MLP.</li>
+          <li>Evaluasi 8 metrik, 5-fold CV, uji robustness, latensi/throughput, CPU/memori.</li>
+        </ul>
         <div class="project-links">
           <a class="project-link" href="https://github.com/tahta-id/Project-Google-Colab/blob/main/Klasifikasi_Multikelas_%26_Evaluasi_Komprehensif.ipynb" target="_blank" rel="noopener">GitHub &rarr;</a>
           <a class="project-link" href="https://colab.research.google.com/github/tahta-id/Project-Google-Colab/blob/main/Klasifikasi_Multikelas_%26_Evaluasi_Komprehensif.ipynb" target="_blank" rel="noopener">Colab &rarr;</a>
@@ -640,9 +676,11 @@
       <article class="project-card">
         <div class="project-tools">Python · Google Colab · TensorFlow Keras · EfficientNetB0 · OpenCV · KaggleHub</div>
         <h3>Breast Ultrasound Images</h3>
-        <div class="case-block"><div class="case-label">MASALAH</div><p class="case-text">Klasifikasi citra USG payudara 3 kelas: `benign`, `malignant`, `normal`.</p></div>
-        <div class="case-block"><div class="case-label">PROSES</div><p class="case-text">Notebook `breast_ultrasound_images_dataset.ipynb`: `sabahesaraki/breast-ultrasound-images-dataset`, filter `_mask`, OpenCV, `EfficientNetB0`, `ImageDataGenerator`, confusion matrix.</p></div>
-        <div class="case-block"><div class="case-label">HASIL</div><p class="case-text">Pipeline klasifikasi USG siap dijalankan; metrik mengikuti output notebook.</p></div>
+        <ul class="project-points">
+          <li>Klasifikasi citra USG payudara 3 kelas: <code>benign</code>, <code>malignant</code>, <code>normal</code>.</li>
+          <li>Mask difilter, lalu EfficientNetB0 + ImageDataGenerator.</li>
+          <li>Output: confusion matrix dan metrik per kelas.</li>
+        </ul>
         <div class="project-links">
           <a class="project-link" href="https://github.com/tahta-id/Project-Google-Colab/blob/main/breast_ultrasound_images_dataset.ipynb" target="_blank" rel="noopener">GitHub &rarr;</a>
           <a class="project-link" href="https://colab.research.google.com/github/tahta-id/Project-Google-Colab/blob/main/breast_ultrasound_images_dataset.ipynb" target="_blank" rel="noopener">Colab &rarr;</a>
@@ -652,9 +690,11 @@
       <article class="project-card">
         <div class="project-tools">Python · Google Colab · TensorFlow Keras · OpenCV · KaggleHub</div>
         <h3>Chest X-Ray Pneumonia</h3>
-        <div class="case-block"><div class="case-label">MASALAH</div><p class="case-text">Klasifikasi radiograf dada `NORMAL` vs `PNEUMONIA`.</p></div>
-        <div class="case-block"><div class="case-label">PROSES</div><p class="case-text">Notebook `chest_xray_pneumonia.ipynb`: `paultimothymooney/chest-xray-pneumonia`, struktur `train/val/test`, preprocessing OpenCV (Sobel, Otsu, morfologi), Keras `ImageDataGenerator`, classification report + confusion matrix.</p></div>
-        <div class="case-block"><div class="case-label">HASIL</div><p class="case-text">Model pneumonia siap dijalankan; hasil numerik ada di output notebook.</p></div>
+        <ul class="project-points">
+          <li>Klasifikasi radiograf dada <code>NORMAL</code> vs <code>PNEUMONIA</code>.</li>
+          <li>Preprocessing OpenCV (Sobel, Otsu, morfologi) + Keras ImageDataGenerator.</li>
+          <li>Output: classification report dan confusion matrix.</li>
+        </ul>
         <div class="project-links">
           <a class="project-link" href="https://github.com/tahta-id/Project-Google-Colab/blob/main/chest_xray_pneumonia.ipynb" target="_blank" rel="noopener">GitHub &rarr;</a>
           <a class="project-link" href="https://colab.research.google.com/github/tahta-id/Project-Google-Colab/blob/main/chest_xray_pneumonia.ipynb" target="_blank" rel="noopener">Colab &rarr;</a>
@@ -664,9 +704,11 @@
       <article class="project-card">
         <div class="project-tools">Python · Google Colab · TensorFlow Keras · OpenCV · KaggleHub</div>
         <h3>EuroSAT Sentinel-2</h3>
-        <div class="case-block"><div class="case-label">MASALAH</div><p class="case-text">Klasifikasi tutupan lahan dari citra satelit Sentinel-2.</p></div>
-        <div class="case-block"><div class="case-label">PROSES</div><p class="case-text">Notebook `eurosat_sentinel2.ipynb`: `raoofnaushad/eurosat-sentinel2-dataset`, penajaman + Sobel, Keras, train/test split, classification report + confusion matrix.</p></div>
-        <div class="case-block"><div class="case-label">HASIL</div><p class="case-text">Model klasifikasi lahan siap dijalankan; metrik mengikuti output notebook.</p></div>
+        <ul class="project-points">
+          <li>Klasifikasi tutupan lahan dari citra satelit Sentinel-2.</li>
+          <li>Penajaman citra + Sobel, lalu pelatihan dengan Keras.</li>
+          <li>Output: classification report dan confusion matrix.</li>
+        </ul>
         <div class="project-links">
           <a class="project-link" href="https://github.com/tahta-id/Project-Google-Colab/blob/main/eurosat_sentinel2.ipynb" target="_blank" rel="noopener">GitHub &rarr;</a>
           <a class="project-link" href="https://colab.research.google.com/github/tahta-id/Project-Google-Colab/blob/main/eurosat_sentinel2.ipynb" target="_blank" rel="noopener">Colab &rarr;</a>
@@ -676,9 +718,11 @@
       <article class="project-card">
         <div class="project-tools">Python · Google Colab · TensorFlow Keras · EfficientNetB0 · OpenCV · KaggleHub</div>
         <h3>Face Mask Dataset</h3>
-        <div class="case-block"><div class="case-label">MASALAH</div><p class="case-text">Klasifikasi wajah `with_mask` vs `without_mask`.</p></div>
-        <div class="case-block"><div class="case-label">PROSES</div><p class="case-text">Notebook `face_mask_dataset.ipynb`: `omkargurav/face-mask-dataset`, scan png/jpg/jpeg, `EfficientNetB0`, `ImageDataGenerator`, `ConfusionMatrixDisplay`.</p></div>
-        <div class="case-block"><div class="case-label">HASIL</div><p class="case-text">Model deteksi masker siap dijalankan; hasil numerik ada di output cell.</p></div>
+        <ul class="project-points">
+          <li>Klasifikasi wajah <code>with_mask</code> vs <code>without_mask</code>.</li>
+          <li>EfficientNetB0 + ImageDataGenerator; citra PNG/JPG dipindai otomatis.</li>
+          <li>Output: ConfusionMatrixDisplay.</li>
+        </ul>
         <div class="project-links">
           <a class="project-link" href="https://github.com/tahta-id/Project-Google-Colab/blob/main/face_mask_dataset.ipynb" target="_blank" rel="noopener">GitHub &rarr;</a>
           <a class="project-link" href="https://colab.research.google.com/github/tahta-id/Project-Google-Colab/blob/main/face_mask_dataset.ipynb" target="_blank" rel="noopener">Colab &rarr;</a>
@@ -688,9 +732,11 @@
       <article class="project-card">
         <div class="project-tools">Python · Google Colab · TensorFlow Keras · EfficientNetB0 · OpenCV · KaggleHub</div>
         <h3>GTSRB German Traffic Sign</h3>
-        <div class="case-block"><div class="case-label">MASALAH</div><p class="case-text">Klasifikasi rambu lalu lintas Jerman multi-kelas (`ClassId`).</p></div>
-        <div class="case-block"><div class="case-label">PROSES</div><p class="case-text">Notebook `gtsrb_german_traffic_sign.ipynb`: `meowmeowmeowmeowmeow/gtsrb-german-traffic-sign`, `Train.csv`, matching gambar `Path`, `EfficientNetB0`, confusion matrix.</p></div>
-        <div class="case-block"><div class="case-label">HASIL</div><p class="case-text">Model klasifikasi rambu siap dijalankan; metrik mengikuti output notebook.</p></div>
+        <ul class="project-points">
+          <li>Klasifikasi rambu lalu lintas Jerman multi-kelas (<code>ClassId</code>).</li>
+          <li>EfficientNetB0; gambar dicocokkan lewat <code>Train.csv</code>.</li>
+          <li>Output: confusion matrix.</li>
+        </ul>
         <div class="project-links">
           <a class="project-link" href="https://github.com/tahta-id/Project-Google-Colab/blob/main/gtsrb_german_traffic_sign.ipynb" target="_blank" rel="noopener">GitHub &rarr;</a>
           <a class="project-link" href="https://colab.research.google.com/github/tahta-id/Project-Google-Colab/blob/main/gtsrb_german_traffic_sign.ipynb" target="_blank" rel="noopener">Colab &rarr;</a>
@@ -700,9 +746,11 @@
       <article class="project-card">
         <div class="project-tools">Python · Google Colab · TensorFlow Keras · EfficientNetB0 · OpenCV · KaggleHub</div>
         <h3>HAM10000 Skin Cancer MNIST</h3>
-        <div class="case-block"><div class="case-label">MASALAH</div><p class="case-text">Klasifikasi lesi kulit dari HAM10000 (`dx`).</p></div>
-        <div class="case-block"><div class="case-label">PROSES</div><p class="case-text">Notebook `ham10000.ipynb`: `kmader/skin-cancer-mnist-ham10000`, metadata `image_id`, matching gambar, preprocessing, `EfficientNetB0`, confusion matrix.</p></div>
-        <div class="case-block"><div class="case-label">HASIL</div><p class="case-text">Pipeline klasifikasi kulit siap dijalankan; hasil numerik ada di output notebook.</p></div>
+        <ul class="project-points">
+          <li>Klasifikasi lesi kulit HAM10000 dengan label <code>dx</code>.</li>
+          <li>Metadata <code>image_id</code> dicocokkan dengan gambar, lalu EfficientNetB0.</li>
+          <li>Output: confusion matrix.</li>
+        </ul>
         <div class="project-links">
           <a class="project-link" href="https://github.com/tahta-id/Project-Google-Colab/blob/main/ham10000.ipynb" target="_blank" rel="noopener">GitHub &rarr;</a>
           <a class="project-link" href="https://colab.research.google.com/github/tahta-id/Project-Google-Colab/blob/main/ham10000.ipynb" target="_blank" rel="noopener">Colab &rarr;</a>
@@ -712,9 +760,11 @@
       <article class="project-card">
         <div class="project-tools">Python · Google Colab · TensorFlow Keras · EfficientNetB0 · OpenCV · KaggleHub</div>
         <h3>PCB Defect Dataset</h3>
-        <div class="case-block"><div class="case-label">MASALAH</div><p class="case-text">Klasifikasi defect PCB dari folder kategori.</p></div>
-        <div class="case-block"><div class="case-label">PROSES</div><p class="case-text">Notebook `pcb_defect_dataset.ipynb`: `norbertelter/pcb-defect-dataset`, kelas folder + filter >5 sampel, preprocessing, `EfficientNetB0`, `ConfusionMatrixDisplay`.</p></div>
-        <div class="case-block"><div class="case-label">HASIL</div><p class="case-text">Model klasifikasi defect siap dijalankan; metrik mengikuti output cell.</p></div>
+        <ul class="project-points">
+          <li>Klasifikasi defect PCB dari folder kategori.</li>
+          <li>Kelas dengan &gt;5 sampel, preprocessing, lalu EfficientNetB0.</li>
+          <li>Output: ConfusionMatrixDisplay.</li>
+        </ul>
         <div class="project-links">
           <a class="project-link" href="https://github.com/tahta-id/Project-Google-Colab/blob/main/pcb_defect_dataset.ipynb" target="_blank" rel="noopener">GitHub &rarr;</a>
           <a class="project-link" href="https://colab.research.google.com/github/tahta-id/Project-Google-Colab/blob/main/pcb_defect_dataset.ipynb" target="_blank" rel="noopener">Colab &rarr;</a>
@@ -724,9 +774,11 @@
       <article class="project-card">
         <div class="project-tools">Python · Google Colab · TensorFlow Keras · EfficientNetB0 · OpenCV · KaggleHub</div>
         <h3>TrashNet</h3>
-        <div class="case-block"><div class="case-label">MASALAH</div><p class="case-text">Klasifikasi sampah dari kategori TrashNet.</p></div>
-        <div class="case-block"><div class="case-label">PROSES</div><p class="case-text">Notebook `trashnet.ipynb`: `feyzazkefe/trashnet`, kelas folder + filter >5, `TF_CPP_MIN_LOG_LEVEL`, memory growth, `EfficientNetB0`, confusion matrix.</p></div>
-        <div class="case-block"><div class="case-label">HASIL</div><p class="case-text">Model klasifikasi sampah siap dijalankan; hasil numerik ada di output notebook.</p></div>
+        <ul class="project-points">
+          <li>Klasifikasi sampah dari kategori TrashNet.</li>
+          <li>Filter kelas, memory growth, lalu EfficientNetB0.</li>
+          <li>Output: confusion matrix.</li>
+        </ul>
         <div class="project-links">
           <a class="project-link" href="https://github.com/tahta-id/Project-Google-Colab/blob/main/trashnet.ipynb" target="_blank" rel="noopener">GitHub &rarr;</a>
           <a class="project-link" href="https://colab.research.google.com/github/tahta-id/Project-Google-Colab/blob/main/trashnet.ipynb" target="_blank" rel="noopener">Colab &rarr;</a>
@@ -883,6 +935,46 @@
     window.addEventListener('resize', function () {
       if (window.innerWidth > 640) setState(false);
     });
+  })();
+</script>
+
+<script>
+  (function () {
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var selector = '.about-photo, .about-text, .about-pipeline, .skills-wrap > .section-title, .skill-group, .projects-head, .project-card, .exp-wrap > .section-title, .exp-row, .contact-inner';
+    var nodes = Array.prototype.slice.call(document.querySelectorAll(selector));
+    if (!nodes.length) return;
+
+    function showAll() {
+      for (var i = 0; i < nodes.length; i++) nodes[i].classList.add('is-visible');
+    }
+
+    if (reduce || !('IntersectionObserver' in window)) {
+      showAll();
+      return;
+    }
+
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      if (el.classList.contains('project-card') || el.classList.contains('skill-group') || el.classList.contains('exp-row')) {
+        var index = 0;
+        var prev = el.previousElementSibling;
+        while (prev) {
+          if (prev.classList.contains(el.classList[0])) index++;
+          prev = prev.previousElementSibling;
+        }
+        el.style.setProperty('--reveal-delay', Math.min(index, 3) * 70 + 'ms');
+      }
+    }
+
+    // Muncul saat masuk viewport, dan kembali halus saat keluar-masuk ketika scroll naik/turun.
+    var observer = new IntersectionObserver(function (entries) {
+      for (var j = 0; j < entries.length; j++) {
+        entries[j].target.classList.toggle('is-visible', entries[j].isIntersecting);
+      }
+    }, { threshold: 0.01, rootMargin: '0px 0px -8% 0px' });
+
+    for (var k = 0; k < nodes.length; k++) observer.observe(nodes[k]);
   })();
 </script>
 

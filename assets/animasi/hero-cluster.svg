@@ -1,0 +1,212 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-labelledby="hero-title hero-desc">
+<title id="hero-title">Animasi K-Means: 85 titik data menyebar lalu berkumpul menjadi empat cluster</title>
+<desc id="hero-desc">Titik abu-abu acak bergerak membentuk Cluster 1 sampai Cluster 4, lalu menyebar kembali. Animasi berulang setiap sembilan detik.</desc>
+<style>
+.p{fill:#9AA5B1;animation:g 9s cubic-bezier(.65,0,.35,1) infinite both}
+.o{opacity:0;animation:o 9s cubic-bezier(.65,0,.35,1) infinite both}
+.f{opacity:0;animation:f 9s cubic-bezier(.65,0,.35,1) infinite both}
+.l{font:600 21px system-ui,-apple-system,'Segoe UI',sans-serif;fill:#323F4B}
+.c{font:500 20px ui-monospace,SFMono-Regular,Consolas,monospace;fill:#7B8794;letter-spacing:.04em}
+.d0{animation-delay:0s}
+.d1{animation-delay:0.05s}
+.d2{animation-delay:0.1s}
+.d3{animation-delay:0.15s}
+.d4{animation-delay:0.2s}
+.d5{animation-delay:0.25s}
+.d6{animation-delay:0.3s}
+.d7{animation-delay:0.35s}
+.d8{animation-delay:0.4s}
+.d9{animation-delay:0.45s}
+.d10{animation-delay:0.5s}
+.d11{animation-delay:0.55s}
+.d12{animation-delay:0.6s}
+@keyframes g{0%,4%{transform:translate(0,0)}18%,62%{transform:translate(var(--x),var(--y))}78%,100%{transform:translate(0,0)}}
+@keyframes o{0%,23%{opacity:0}26%,60%{opacity:1}66%,100%{opacity:0}}
+@keyframes f{0%,22%{opacity:0}26%,60%{opacity:1}66%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.p{animation:none;transform:translate(var(--x),var(--y))}.o,.f{animation:none;opacity:1}}
+</style>
+<g aria-hidden="true">
+<circle class="p d8" cx="144" cy="305" r="5" style="--x:50px;--y:23px"/>
+<circle class="p d2" cx="553" cy="155" r="5" style="--x:72px;--y:-38px"/>
+<circle class="p d4" cx="167" cy="247" r="5" style="--x:34px;--y:91px"/>
+<circle class="p d4" cx="328" cy="118" r="5" style="--x:-159px;--y:-5px"/>
+<circle class="p d5" cx="355" cy="204" r="5" style="--x:-133px;--y:-52px"/>
+<circle class="p d3" cx="54" cy="199" r="5" style="--x:151px;--y:-95px"/>
+<circle class="p d7" cx="201" cy="120" r="5" style="--x:22px;--y:5px"/>
+<circle class="p d6" cx="302" cy="242" r="5" style="--x:-58px;--y:65px"/>
+<circle class="p d11" cx="501" cy="227" r="5" style="--x:106px;--y:92px"/>
+<circle class="p d4" cx="572" cy="147" r="5" style="--x:-8px;--y:-33px"/>
+<circle class="p d10" cx="286" cy="302" r="5" style="--x:-61px;--y:41px"/>
+<circle class="p d8" cx="307" cy="207" r="5" style="--x:-112px;--y:-124px"/>
+<circle class="p d9" cx="372" cy="158" r="5" style="--x:-216px;--y:-57px"/>
+<circle class="p d11" cx="649" cy="186" r="5" style="--x:-45px;--y:-56px"/>
+<circle class="p d4" cx="531" cy="144" r="5" style="--x:47px;--y:-52px"/>
+<circle class="p d11" cx="249" cy="51" r="5" style="--x:-68px;--y:58px"/>
+<circle class="p d3" cx="490" cy="235" r="5" style="--x:138px;--y:65px"/>
+<circle class="p d8" cx="265" cy="340" r="5" style="--x:-25px;--y:-16px"/>
+<circle class="p d11" cx="715" cy="151" r="5" style="--x:-140px;--y:0px"/>
+<circle class="p d12" cx="565" cy="224" r="5" style="--x:21px;--y:112px"/>
+<circle class="p d2" cx="464" cy="50" r="5" style="--x:155px;--y:71px"/>
+<circle class="p d8" cx="486" cy="235" r="5" style="--x:131px;--y:43px"/>
+<circle class="p d11" cx="104" cy="288" r="5" style="--x:89px;--y:23px"/>
+<circle class="p d10" cx="369" cy="307" r="5" style="--x:-201px;--y:19px"/>
+<circle class="p d10" cx="684" cy="128" r="5" style="--x:-76px;--y:-8px"/>
+<circle class="p d11" cx="174" cy="295" r="5" style="--x:18px;--y:9px"/>
+<circle class="p d3" cx="121" cy="127" r="5" style="--x:90px;--y:17px"/>
+<circle class="p d6" cx="631" cy="73" r="5" style="--x:-55px;--y:72px"/>
+<circle class="p d9" cx="605" cy="62" r="5" style="--x:14px;--y:30px"/>
+<circle class="p d2" cx="324" cy="328" r="5" style="--x:-167px;--y:-6px"/>
+<circle class="p d1" cx="538" cy="247" r="5" style="--x:48px;--y:80px"/>
+<circle class="p d8" cx="399" cy="151" r="5" style="--x:-175px;--y:-38px"/>
+<circle class="p d1" cx="345" cy="275" r="5" style="--x:-146px;--y:46px"/>
+<circle class="p d7" cx="189" cy="114" r="5" style="--x:14px;--y:-24px"/>
+<circle class="p d3" cx="287" cy="138" r="5" style="--x:-82px;--y:16px"/>
+<circle class="p d6" cx="728" cy="246" r="5" style="--x:-119px;--y:64px"/>
+<circle class="p d4" cx="242" cy="191" r="5" style="--x:-91px;--y:-88px"/>
+<circle class="p d1" cx="244" cy="245" r="5" style="--x:-54px;--y:78px"/>
+<circle class="p d8" cx="503" cy="209" r="5" style="--x:80px;--y:-65px"/>
+<circle class="p d4" cx="177" cy="75" r="5" style="--x:7px;--y:29px"/>
+<circle class="p d1" cx="101" cy="267" r="5" style="--x:118px;--y:20px"/>
+<circle class="p d5" cx="259" cy="220" r="5" style="--x:-9px;--y:97px"/>
+<circle class="p d9" cx="195" cy="198" r="5" style="--x:3px;--y:-95px"/>
+<circle class="p d7" cx="697" cy="164" r="5" style="--x:-107px;--y:-43px"/>
+<circle class="p d12" cx="199" cy="80" r="5" style="--x:-49px;--y:41px"/>
+<circle class="p d11" cx="89" cy="113" r="5" style="--x:108px;--y:29px"/>
+<circle class="p d8" cx="499" cy="310" r="5" style="--x:139px;--y:12px"/>
+<circle class="p d6" cx="476" cy="323" r="5" style="--x:123px;--y:-28px"/>
+<circle class="p d2" cx="125" cy="188" r="5" style="--x:120px;--y:-55px"/>
+<circle class="p d12" cx="562" cy="117" r="5" style="--x:-7px;--y:-11px"/>
+<circle class="p d2" cx="640" cy="64" r="5" style="--x:-8px;--y:62px"/>
+<circle class="p d12" cx="452" cy="285" r="5" style="--x:135px;--y:38px"/>
+<circle class="p d3" cx="469" cy="69" r="5" style="--x:110px;--y:76px"/>
+<circle class="p d10" cx="309" cy="230" r="5" style="--x:-143px;--y:96px"/>
+<circle class="p d0" cx="448" cy="350" r="5" style="--x:155px;--y:-72px"/>
+<circle class="p d6" cx="124" cy="334" r="5" style="--x:77px;--y:-32px"/>
+<circle class="p d2" cx="616" cy="322" r="5" style="--x:-56px;--y:-25px"/>
+<circle class="p d3" cx="197" cy="112" r="5" style="--x:-9px;--y:17px"/>
+<circle class="p d10" cx="579" cy="278" r="5" style="--x:56px;--y:61px"/>
+<circle class="p d2" cx="624" cy="56" r="5" style="--x:-59px;--y:51px"/>
+<circle class="p d11" cx="496" cy="249" r="5" style="--x:125px;--y:60px"/>
+<circle class="p d1" cx="111" cy="258" r="5" style="--x:58px;--y:45px"/>
+<circle class="p d6" cx="537" cy="342" r="5" style="--x:69px;--y:-24px"/>
+<circle class="p d1" cx="468" cy="97" r="5" style="--x:141px;--y:49px"/>
+<circle class="p d2" cx="680" cy="245" r="5" style="--x:-66px;--y:60px"/>
+<circle class="p d5" cx="351" cy="265" r="5" style="--x:-179px;--y:46px"/>
+<circle class="p d4" cx="578" cy="313" r="5" style="--x:18px;--y:-41px"/>
+<circle class="p d0" cx="148" cy="192" r="5" style="--x:81px;--y:-53px"/>
+<circle class="p d2" cx="411" cy="132" r="5" style="--x:189px;--y:-25px"/>
+<circle class="p d0" cx="367" cy="250" r="5" style="--x:-114px;--y:53px"/>
+<circle class="p d2" cx="251" cy="252" r="5" style="--x:-83px;--y:88px"/>
+<circle class="p d1" cx="180" cy="189" r="5" style="--x:21px;--y:-43px"/>
+<circle class="p d2" cx="501" cy="218" r="5" style="--x:133px;--y:124px"/>
+<circle class="p d3" cx="652" cy="93" r="5" style="--x:-60px;--y:26px"/>
+<circle class="p d4" cx="578" cy="63" r="5" style="--x:35px;--y:70px"/>
+<circle class="p d4" cx="431" cy="277" r="5" style="--x:202px;--y:37px"/>
+<circle class="p d5" cx="708" cy="311" r="5" style="--x:-102px;--y:-35px"/>
+<circle class="p d11" cx="742" cy="217" r="5" style="--x:-125px;--y:96px"/>
+<circle class="p d7" cx="663" cy="51" r="5" style="--x:-20px;--y:61px"/>
+<circle class="p d1" cx="373" cy="272" r="5" style="--x:-184px;--y:24px"/>
+<circle class="p d7" cx="566" cy="78" r="5" style="--x:46px;--y:45px"/>
+<circle class="p d2" cx="117" cy="131" r="5" style="--x:96px;--y:9px"/>
+<circle class="p d9" cx="229" cy="281" r="5" style="--x:15px;--y:47px"/>
+<circle class="p d2" cx="128" cy="321" r="5" style="--x:117px;--y:-10px"/>
+<circle class="p d12" cx="537" cy="325" r="5" style="--x:57px;--y:11px"/>
+<g class="o" fill="#2F6FED">
+<circle cx="168" cy="113" r="5"/>
+<circle cx="222" cy="152" r="5"/>
+<circle cx="205" cy="103" r="5"/>
+<circle cx="224" cy="125" r="5"/>
+<circle cx="195" cy="83" r="5"/>
+<circle cx="156" cy="101" r="5"/>
+<circle cx="181" cy="109" r="5"/>
+<circle cx="211" cy="144" r="5"/>
+<circle cx="224" cy="113" r="5"/>
+<circle cx="203" cy="89" r="5"/>
+<circle cx="205" cy="154" r="5"/>
+<circle cx="150" cy="103" r="5"/>
+<circle cx="183" cy="104" r="5"/>
+<circle cx="198" cy="103" r="5"/>
+<circle cx="150" cy="121" r="5"/>
+<circle cx="196" cy="142" r="5"/>
+<circle cx="246" cy="133" r="5"/>
+<circle cx="188" cy="129" r="5"/>
+<circle cx="229" cy="139" r="5"/>
+<circle cx="202" cy="146" r="5"/>
+<circle cx="213" cy="140" r="5"/>
+</g>
+<g class="o" fill="#12A594">
+<circle cx="624" cy="117" r="5"/>
+<circle cx="564" cy="114" r="5"/>
+<circle cx="603" cy="130" r="5"/>
+<circle cx="579" cy="92" r="5"/>
+<circle cx="575" cy="151" r="5"/>
+<circle cx="619" cy="121" r="5"/>
+<circle cx="608" cy="120" r="5"/>
+<circle cx="576" cy="146" r="5"/>
+<circle cx="618" cy="92" r="5"/>
+<circle cx="583" cy="145" r="5"/>
+<circle cx="590" cy="121" r="5"/>
+<circle cx="555" cy="106" r="5"/>
+<circle cx="632" cy="125" r="5"/>
+<circle cx="578" cy="145" r="5"/>
+<circle cx="564" cy="106" r="5"/>
+<circle cx="609" cy="146" r="5"/>
+<circle cx="600" cy="107" r="5"/>
+<circle cx="592" cy="119" r="5"/>
+<circle cx="613" cy="133" r="5"/>
+<circle cx="642" cy="112" r="5"/>
+<circle cx="612" cy="123" r="5"/>
+</g>
+<g class="o" fill="#F2994A">
+<circle cx="194" cy="328" r="5"/>
+<circle cx="201" cy="338" r="5"/>
+<circle cx="244" cy="307" r="5"/>
+<circle cx="225" cy="343" r="5"/>
+<circle cx="240" cy="324" r="5"/>
+<circle cx="193" cy="311" r="5"/>
+<circle cx="168" cy="326" r="5"/>
+<circle cx="192" cy="305" r="5"/>
+<circle cx="157" cy="322" r="5"/>
+<circle cx="199" cy="321" r="5"/>
+<circle cx="190" cy="323" r="5"/>
+<circle cx="220" cy="287" r="5"/>
+<circle cx="250" cy="317" r="5"/>
+<circle cx="165" cy="326" r="5"/>
+<circle cx="201" cy="302" r="5"/>
+<circle cx="169" cy="304" r="5"/>
+<circle cx="172" cy="311" r="5"/>
+<circle cx="253" cy="303" r="5"/>
+<circle cx="168" cy="340" r="5"/>
+<circle cx="189" cy="296" r="5"/>
+<circle cx="244" cy="328" r="5"/>
+<circle cx="245" cy="311" r="5"/>
+</g>
+<g class="o" fill="#9B51E0">
+<circle cx="607" cy="319" r="5"/>
+<circle cx="629" cy="300" r="5"/>
+<circle cx="586" cy="336" r="5"/>
+<circle cx="617" cy="277" r="5"/>
+<circle cx="585" cy="326" r="5"/>
+<circle cx="609" cy="311" r="5"/>
+<circle cx="638" cy="322" r="5"/>
+<circle cx="600" cy="294" r="5"/>
+<circle cx="587" cy="324" r="5"/>
+<circle cx="603" cy="278" r="5"/>
+<circle cx="560" cy="296" r="5"/>
+<circle cx="635" cy="339" r="5"/>
+<circle cx="621" cy="309" r="5"/>
+<circle cx="607" cy="318" r="5"/>
+<circle cx="615" cy="305" r="5"/>
+<circle cx="596" cy="272" r="5"/>
+<circle cx="634" cy="341" r="5"/>
+<circle cx="633" cy="314" r="5"/>
+<circle cx="605" cy="275" r="5"/>
+<circle cx="617" cy="313" r="5"/>
+<circle cx="594" cy="336" r="5"/>
+</g>
+<g class="f"><circle cx="200" cy="120" r="76" fill="none" stroke="#2F6FED" stroke-width="1.5" stroke-dasharray="5 6"/><rect x="142" y="12" width="116" height="28" rx="5" fill="#F5F7FA" opacity=".92"/><text class="l" x="200" y="30" text-anchor="middle">Cluster 1</text></g>
+<g class="f"><circle cx="600" cy="120" r="76" fill="none" stroke="#12A594" stroke-width="1.5" stroke-dasharray="5 6"/><rect x="542" y="12" width="116" height="28" rx="5" fill="#F5F7FA" opacity=".92"/><text class="l" x="600" y="30" text-anchor="middle">Cluster 2</text></g>
+<g class="f"><circle cx="200" cy="310" r="76" fill="none" stroke="#F2994A" stroke-width="1.5" stroke-dasharray="5 6"/><rect x="142" y="200" width="116" height="28" rx="5" fill="#F5F7FA" opacity=".92"/><text class="l" x="200" y="218" text-anchor="middle">Cluster 3</text></g>
+<g class="f"><circle cx="600" cy="310" r="76" fill="none" stroke="#9B51E0" stroke-width="1.5" stroke-dasharray="5 6"/><rect x="542" y="200" width="116" height="28" rx="5" fill="#F5F7FA" opacity=".92"/><text class="l" x="600" y="218" text-anchor="middle">Cluster 4</text></g>
+<text class="c" x="400" y="470" text-anchor="middle">// dari data mentah ke insight</text>
+</g></svg>
