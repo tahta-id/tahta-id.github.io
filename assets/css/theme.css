@@ -40,10 +40,10 @@
   --c3: #9B51E0;
 
   /* chrome */
-  --nav-bg: #0C0F16;
-  --nav-ink: #E7EBF3;
-  --nav-muted: #9AA4B8;
-  --nav-border: rgba(255, 255, 255, 0.10);
+  --nav-bg: #FFFFFF;            /* menu atas ikut terang di mode terang */
+  --nav-ink: #151A24;
+  --nav-muted: #5A6478;
+  --nav-border: #E3E7F0;
   --contact-bg: #0C0F16;
   --footer-bg: #080A10;
   --grid: rgba(20, 26, 40, 0.06);
@@ -81,6 +81,8 @@ html.dark {
   --warn: #F5B454;
 
   --nav-bg: #080A10;
+  --nav-ink: #E7EBF3;
+  --nav-muted: #9AA4B8;
   --nav-border: rgba(255, 255, 255, 0.08);
   --contact-bg: #080A10;
   --footer-bg: #05070B;
@@ -626,4 +628,46 @@ html.js :is(.about-photo, .about-text, .about-pipeline, .skills-wrap > .section-
   html.js :is(.about-photo, .about-text, .about-pipeline, .skills-wrap > .section-title, .skill-group, .projects-head, .project-card, .notebook-block, .exp-wrap > .section-title, .exp-row, .contact-inner) {
     opacity: 1; transform: none; transition: none;
   }
+}
+
+
+/* ---------- EFEK KURSOR ---------- */
+a, button, .btn, .filter-btn, .pager-btn, .nav-toggle, .theme-toggle,
+.project-link, .notebook-links a, .nav-links a, .btn-outline,
+[role="button"], label { cursor: pointer; }
+input.input-search, input[type="search"], input[type="text"], textarea { cursor: text; }
+
+/* penunjuk kursor kustom mengikuti pointer (JS assets/js/fx.js); tetap biarkan kursor sistem */
+.cursor-ring, .cursor-dot {
+  position: fixed; left: 0; top: 0; pointer-events: none; z-index: 9999;
+  border-radius: 50%; transform: translate(-50%, -50%); opacity: 0;
+  will-change: left, top, width, height, opacity;
+}
+.cursor-dot { width: 7px; height: 7px; background: var(--accent); transition: opacity .2s ease; }
+.cursor-ring {
+  width: 34px; height: 34px; border: 1.5px solid var(--accent);
+  transition: opacity .2s ease, width .18s ease, height .18s ease, border-color .18s ease, background .18s ease;
+}
+.cursor-ring.is-active { width: 58px; height: 58px; border-color: var(--accent-2); background: color-mix(in srgb, var(--accent) 14%, transparent); }
+.cursor-ring.is-down { width: 26px; height: 26px; }
+.cursor-dot.is-down { transform: translate(-50%, -50%) scale(.6); }
+
+/* ---------- EFEK KLIK BUTTON ---------- */
+.btn, .filter-btn, .pager-btn, .nav-toggle, .theme-toggle, .btn-outline { position: relative; }
+.btn:active, .filter-btn:active, .pager-btn:active, .nav-toggle:active, .theme-toggle:active, .btn-outline:active {
+  transform: scale(.96);
+}
+.filter-btn.active:active { transform: scale(.96); }
+.btn-primary:active { transform: translateY(-2px) scale(.96); }
+.btn.is-clicked, .filter-btn.is-clicked, .pager-btn.is-clicked, .nav-toggle.is-clicked, .theme-toggle.is-clicked, .btn-outline.is-clicked {
+  animation: click-pop .22s ease;
+}
+@keyframes click-pop { 0% { transform: scale(1); } 50% { transform: scale(.93); } 100% { transform: scale(1); } }
+
+/* ---------- HORMATI PENGURANGAN ANIMASI (tambahan) ---------- */
+@media (hover: none) { .cursor-ring, .cursor-dot { display: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .cursor-ring, .cursor-dot { display: none; }
+  .btn:active, .filter-btn:active, .pager-btn:active, .nav-toggle:active, .theme-toggle:active, .btn-outline:active, .btn-primary:active { transform: none; }
+  .btn.is-clicked, .filter-btn.is-clicked, .pager-btn.is-clicked, .nav-toggle.is-clicked, .theme-toggle.is-clicked, .btn-outline.is-clicked { animation: none; }
 }
