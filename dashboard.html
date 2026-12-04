@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F7F8FC">
 <title>Dashboard Cluster Pendidikan SMA — Arraihan Tahta Ainullah</title>
 <meta name="description" content="Tampilan hasil dashboard analisis cluster K-Means: pengelompokan 1.529 kabupaten/kota se-Indonesia berdasarkan rasio pendidik SMA (Kemendikdasmen 2025).">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,12 +16,30 @@
 <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
 <link rel="icon" href="assets/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<script>
+  (function () {
+    var KEY = 'tahta-id-portfolio-theme';
+    var root = document.documentElement;
+    root.classList.add('js');
+    var mode = 'system';
+    try { var saved = localStorage.getItem(KEY); if (saved === 'light' || saved === 'dark' || saved === 'system') mode = saved; } catch (e) {}
+    var systemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var dark = mode === 'dark' || (mode === 'system' && systemDark);
+    root.classList.toggle('dark', dark);
+    root.dataset.theme = mode;
+    root.dataset.resolvedTheme = dark ? 'dark' : 'light';
+    root.style.colorScheme = dark ? 'dark' : 'light';
+  })();
+</script>
 </head>
 <body>
 
 <!-- HERO -->
 <header class="hero">
   <nav class="container nav">
+    <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Tema: Sistem" title="Tema mengikuti perangkat" data-mode="system">
+      <span aria-hidden="true">&#9728;</span><span class="theme-label">Sistem</span>
+    </button>
     <a class="brand" href="index.html"><img class="brand-logo" src="assets/logo.svg" alt="" width="28" height="28"><span class="brand-name">Arraihan Tahta Ainullah</span></a>
     <button class="nav-toggle" type="button" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="menu-nav">
       <span></span><span></span><span></span>
@@ -349,6 +369,80 @@
 
     window.addEventListener('resize', function () {
       if (window.innerWidth > 640) setState(false);
+    });
+  })();
+</script>
+
+<script>
+  (function () {
+    var KEY = 'tahta-id-portfolio-theme';
+    var root = document.documentElement;
+    var button = document.getElementById('theme-toggle');
+    var media = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+    var order = ['light', 'dark', 'system'];
+    var current = 'system';
+    try { var saved = localStorage.getItem(KEY); if (order.indexOf(saved) !== -1) current = saved; } catch (e) {}
+
+    var labels = { light: 'Terang', dark: 'Gelap', system: 'Sistem' };
+    var icons = { light: '&#9728;', dark: '&#9790;', system: '&#128187;' };
+    var titles = {
+      light: 'Tema terang',
+      dark: 'Tema gelap',
+      system: 'Tema mengikuti laptop/perangkat'
+    };
+
+    function systemDark() { return !!(media && media.matches); }
+
+    function apply(mode) {
+      var dark = mode === 'dark' || (mode === 'system' && systemDark());
+      root.classList.toggle('dark', dark);
+      root.dataset.theme = mode;
+      root.dataset.resolvedTheme = dark ? 'dark' : 'light';
+      root.style.colorScheme = dark ? 'dark' : 'light';
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', dark ? '#0C0F16' : '#F7F8FC');
+      return dark;
+    }
+
+    function render() {
+      if (!button) return;
+      var label = labels[current] || labels.system;
+      var icon = icons[current] || icons.system;
+      var iconEl = button.querySelector('[aria-hidden="true"]');
+      var labelEl = button.querySelector('.theme-label');
+      if (iconEl) iconEl.innerHTML = icon;
+      if (labelEl) labelEl.textContent = label;
+      button.dataset.mode = current;
+      button.setAttribute('aria-label', 'Tema: ' + label + '. Klik untuk mengubah.');
+      button.removeAttribute('aria-pressed');
+      button.title = titles[current] + ' · klik untuk ganti';
+    }
+
+    apply(current);
+    render();
+
+    if (button) {
+      button.addEventListener('click', function () {
+        var index = order.indexOf(current);
+        current = order[(index + 1) % order.length];
+        try { localStorage.setItem(KEY, current); } catch (e) {}
+        apply(current);
+        render();
+      });
+    }
+
+    if (media) {
+      var onChange = function () { if (current === 'system') { apply('system'); render(); } };
+      if (media.addEventListener) media.addEventListener('change', onChange);
+      else if (media.addListener) media.addListener(onChange);
+    }
+
+    // Ikuti perubahan tema dari halaman lain (mis. dari index) di tab terbuka lain
+    window.addEventListener('storage', function (e) {
+      if (e.key !== KEY) return;
+      current = (e.newValue && order.indexOf(e.newValue) !== -1) ? e.newValue : 'system';
+      apply(current);
+      render();
     });
   })();
 </script>
