@@ -220,7 +220,11 @@ a { color: inherit; }
   color: var(--nav-ink); font-family: var(--font-mono); font-size: 13px; font-weight: 600;
   padding: 0 12px; cursor: pointer; touch-action: manipulation; white-space: nowrap;
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  line-height: 1;
 }
+/* lebar stabil agar tombol tema tidak menggeser nama/logo saat mode berganti */
+.theme-toggle [aria-hidden="true"] { display: inline-block; width: 1.25em; height: 1em; text-align: center; }
+.theme-toggle .theme-label { display: inline-block; width: 6ch; text-align: left; }
 .theme-toggle:hover, .theme-toggle:focus-visible {
   border-color: var(--accent-2); color: var(--nav-ink);
   outline: 3px solid var(--accent-soft-2); outline-offset: 2px;
