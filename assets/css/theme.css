@@ -192,7 +192,11 @@ a { color: inherit; }
 .brand {
   font-family: var(--font-display); font-weight: 700; font-size: 18px;
   color: var(--nav-ink); text-decoration: none; white-space: nowrap;
+  display: inline-flex; align-items: center; gap: 10px;
 }
+/* logo baru: ikon klaster + nama */
+.brand-logo { width: 28px; height: 28px; border-radius: 8px; flex-shrink: 0; display: block; }
+.brand-name { display: inline-block; }
 .nav-links { display: flex; flex-wrap: wrap; gap: 8px 26px; font-size: 15px; }
 .nav-links a { color: var(--nav-muted); text-decoration: none; font-weight: 500; }
 .nav-links a:hover { color: var(--nav-ink); }

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Logo Arraihan Tahta Ainullah">
+  <rect x="16" y="16" width="480" height="480" rx="96" fill="#0C0F16"/>
+  <g stroke="#E7EBF3" stroke-opacity="0.35" stroke-width="8" stroke-linecap="round">
+    <line x1="172" y1="186" x2="300" y2="158"/>
+    <line x1="172" y1="186" x2="332" y2="288"/>
+    <line x1="172" y1="186" x2="200" y2="322"/>
+    <line x1="300" y1="158" x2="332" y2="288"/>
+  </g>
+  <g>
+    <circle cx="300" cy="158" r="24" fill="#34E0C4"/>
+    <circle cx="332" cy="288" r="24" fill="#34E0C4"/>
+    <circle cx="200" cy="322" r="24" fill="#34E0C4"/>
+    <circle cx="172" cy="186" r="34" fill="#9D8CFF"/>
+  </g>
+</svg>
