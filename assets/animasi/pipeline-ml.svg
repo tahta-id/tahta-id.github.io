@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 220" role="img" aria-labelledby="pipe-title pipe-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 220" width="900" height="220" role="img" aria-labelledby="pipe-title pipe-desc">
 <title id="pipe-title">Pipeline machine learning enam langkah: data mentah, cleaning, fitur, model, evaluasi, insight</title>
-<desc id="pipe-desc">Garis menghubungkan enam node bernomor. Node muncul berurutan setiap 0,45 detik, lalu animasi berulang setiap enam detik.</desc>
+<desc id="pipe-desc">Garis menghubungkan enam node bernomor. Node muncul berurutan setiap 0,45 detik, lalu animasi berulang setiap enam detik. Warna mengikuti tema terang/gelap situs.</desc>
 <style>
 .line{transform-box:fill-box;transform-origin:left center;animation:draw 6s cubic-bezier(.65,0,.35,1) infinite both}
 .node,.lab,.arrow{opacity:1;transform:none}
@@ -17,9 +17,9 @@
 .l4{animation:q4 6s cubic-bezier(.65,0,.35,1) infinite both}
 .l5{animation:q5 6s cubic-bezier(.65,0,.35,1) infinite both}
 .l6{animation:q6 6s cubic-bezier(.65,0,.35,1) infinite both}
-.t{font:600 13px system-ui,-apple-system,'Segoe UI',sans-serif;fill:#323F4B}
-.s{font:400 10px ui-monospace,SFMono-Regular,Consolas,monospace;fill:#7B8794}
-.num{font:700 13px system-ui,-apple-system,'Segoe UI',sans-serif;fill:#323F4B}
+.t{font-family:var(--font-display,'Space Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif);font-weight:600;font-size:13px;letter-spacing:.01em;fill:var(--ink,#151A24)}
+.s{font-family:var(--font-mono,ui-monospace,SFMono-Regular,Consolas,monospace);font-weight:500;font-size:10.5px;letter-spacing:.02em;fill:var(--muted,#5A6478)}
+.num{font-family:var(--font-display,'Space Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif);font-weight:700;font-size:13px;fill:var(--ink,#151A24)}
 .node{transform-box:fill-box;transform-origin:center}
 @keyframes draw{0%{transform:scaleX(0)}12%,100%{transform:scaleX(1)}}
 @keyframes arrows{0%,13%{opacity:0}20%,100%{opacity:1}}
@@ -37,20 +37,20 @@
 @keyframes q6{0%,53.5%{opacity:0}58.5%,100%{opacity:1}}
 @media (prefers-reduced-motion:reduce){.line,.arrow,.node,.lab{animation:none}.line{transform:scaleX(1)}.node,.lab,.arrow{opacity:1;transform:none}}
 </style>
-<g class="line"><line x1="90" y1="82" x2="810" y2="82" stroke="#DCE2EA" stroke-width="2" stroke-linecap="round"/></g>
-<g class="arrow" fill="none" stroke="#9AA5B1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<g class="line"><line x1="90" y1="82" x2="810" y2="82" stroke="var(--border-strong,#C9D1E2)" stroke-width="2" stroke-linecap="round"/></g>
+<g class="arrow" fill="none" stroke="var(--muted,#5A6478)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
 <path d="M158 76l7 6-7 6"/><path d="M302 76l7 6-7 6"/><path d="M446 76l7 6-7 6"/><path d="M590 76l7 6-7 6"/><path d="M734 76l7 6-7 6"/>
 </g>
-<g class="node n1"><circle cx="90" cy="82" r="22" fill="#9AA5B1" fill-opacity=".12" stroke="#9AA5B1" stroke-width="1.5"/><text class="num" x="90" y="87" text-anchor="middle">1</text></g>
+<g class="node n1"><circle cx="90" cy="82" r="22" fill="var(--muted,#5A6478)" fill-opacity=".12" stroke="var(--muted,#5A6478)" stroke-width="1.5"/><text class="num" x="90" y="87" text-anchor="middle">1</text></g>
 <g class="lab l1"><text class="t" x="90" y="130" text-anchor="middle">Data mentah</text><text class="s" x="90" y="148" text-anchor="middle">CSV · DB</text></g>
-<g class="node n2"><circle cx="234" cy="82" r="22" fill="#E5484D" fill-opacity=".1" stroke="#E5484D" stroke-width="1.5"/><text class="num" x="234" y="87" text-anchor="middle">2</text></g>
+<g class="node n2"><circle cx="234" cy="82" r="22" fill="var(--warn,#E89B2C)" fill-opacity=".12" stroke="var(--warn,#E89B2C)" stroke-width="1.5"/><text class="num" x="234" y="87" text-anchor="middle">2</text></g>
 <g class="lab l2"><text class="t" x="234" y="130" text-anchor="middle">Cleaning</text><text class="s" x="234" y="148" text-anchor="middle">NaN · Infinity</text></g>
-<g class="node n3"><circle cx="378" cy="82" r="22" fill="#F2994A" fill-opacity=".12" stroke="#F2994A" stroke-width="1.5"/><text class="num" x="378" y="87" text-anchor="middle">3</text></g>
+<g class="node n3"><circle cx="378" cy="82" r="22" fill="var(--c2,#F2994A)" fill-opacity=".12" stroke="var(--c2,#F2994A)" stroke-width="1.5"/><text class="num" x="378" y="87" text-anchor="middle">3</text></g>
 <g class="lab l3"><text class="t" x="378" y="130" text-anchor="middle">Fitur</text><text class="s" x="378" y="148" text-anchor="middle">Scaling · rasio</text></g>
-<g class="node n4"><circle cx="522" cy="82" r="22" fill="#2F6FED" fill-opacity=".1" stroke="#2F6FED" stroke-width="1.5"/><text class="num" x="522" y="87" text-anchor="middle">4</text></g>
+<g class="node n4"><circle cx="522" cy="82" r="22" fill="var(--c0,#2F6FED)" fill-opacity=".1" stroke="var(--c0,#2F6FED)" stroke-width="1.5"/><text class="num" x="522" y="87" text-anchor="middle">4</text></g>
 <g class="lab l4"><text class="t" x="522" y="130" text-anchor="middle">Model</text><text class="s" x="522" y="148" text-anchor="middle">K-Means · SVM</text></g>
-<g class="node n5"><circle cx="666" cy="82" r="22" fill="#9B51E0" fill-opacity=".1" stroke="#9B51E0" stroke-width="1.5"/><text class="num" x="666" y="87" text-anchor="middle">5</text></g>
+<g class="node n5"><circle cx="666" cy="82" r="22" fill="var(--c3,#9B51E0)" fill-opacity=".1" stroke="var(--c3,#9B51E0)" stroke-width="1.5"/><text class="num" x="666" y="87" text-anchor="middle">5</text></g>
 <g class="lab l5"><text class="t" x="666" y="130" text-anchor="middle">Evaluasi</text><text class="s" x="666" y="148" text-anchor="middle">Silhouette · F1</text></g>
-<g class="node n6"><circle cx="810" cy="82" r="22" fill="#12A594" fill-opacity=".12" stroke="#12A594" stroke-width="1.5"/><text class="num" x="810" y="87" text-anchor="middle">6</text></g>
+<g class="node n6"><circle cx="810" cy="82" r="22" fill="var(--c1,#12A594)" fill-opacity=".12" stroke="var(--c1,#12A594)" stroke-width="1.5"/><text class="num" x="810" y="87" text-anchor="middle">6</text></g>
 <g class="lab l6"><text class="t" x="810" y="130" text-anchor="middle">Insight</text><text class="s" x="810" y="148" text-anchor="middle">Dashboard</text></g>
 </svg>

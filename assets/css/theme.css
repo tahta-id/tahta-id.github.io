@@ -295,8 +295,10 @@ a { color: inherit; }
 .about-text .meta { font-size: 16px; color: var(--muted); font-family: var(--font-mono); }
 .about-pipeline {
   flex: 1 1 100%; display: block; width: 100%; max-width: 900px; height: auto; margin: 0 auto;
-  background: #FFFFFF; border: 1px solid var(--border); border-radius: var(--r-lg); padding: 10px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 10px;
 }
+/* animasi inline mengikuti tema (CSS variabel situs) */
+.about-pipeline > svg { display: block; width: 100%; height: auto; }
 
 /* ---------- KEAHLIAN ---------- */
 .skills-wrap { display: flex; flex-direction: column; gap: 40px; }
