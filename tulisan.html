@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F7F8FC">
+<title>Tulisan teknis — Arraihan Tahta Ainullah</title>
+<meta name="description" content="Catatan teknis singkat machine learning Arraihan Tahta Ainullah: memilih k=4 K-Means, SMOTE SVM vs XGBoost, sparse vs dense retrieval, pembersihan data SMA.">
+<meta name="author" content="Arraihan Tahta Ainullah">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://tahta-id.github.io/tulisan.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="id_ID">
+<meta property="og:site_name" content="Portofolio Arraihan Tahta Ainullah">
+<meta property="og:title" content="Tulisan teknis machine learning — Arraihan Tahta Ainullah">
+<meta property="og:description" content="Catatan pendek: k=4 K-Means, SMOTE, SVM vs XGBoost, TF-IDF/BM25/BERT+ANN, pembersihan data SMA.">
+<meta property="og:url" content="https://tahta-id.github.io/tulisan.html">
+<meta property="og:image" content="https://tahta-id.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tulisan teknis machine learning — Arraihan Tahta Ainullah">
+<meta name="twitter:description" content="Catatan pendek: k=4 K-Means, SMOTE, SVM vs XGBoost, TF-IDF/BM25/BERT+ANN, pembersihan data SMA.">
+<meta name="twitter:image" content="https://tahta-id.github.io/assets/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/theme.css">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
+<link rel="icon" href="assets/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<script>
+  (function () {
+    var root = document.documentElement;
+    root.classList.add('js');
+    try {
+      var saved = localStorage.getItem('theme');
+      var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+      root.classList.toggle('dark', dark);
+      root.style.colorScheme = dark ? 'dark' : 'light';
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="container nav" aria-label="Navigasi utama">
+    <a class="brand" href="index.html"><img src="assets/logo-192.png" alt="" width="32" height="32"><span>Arraihan Tahta</span></a>
+    <div class="nav-links" id="menu-nav">
+      <a href="index.html#tentang">Tentang</a>
+      <a href="index.html#keahlian">Keahlian</a>
+      <a href="index.html#proyek">Proyek</a>
+      <a href="index.html#publikasi">Publikasi</a>
+      <a href="index.html#pengalaman">Pengalaman</a>
+      <a href="tulisan.html" aria-current="page">Tulisan</a>
+      <a href="index.html#kontak">Kontak</a>
+    </div>
+  </nav>
+</header>
+
+<main class="section">
+  <div class="container">
+    <h1 class="section-title">Tulisan teknis</h1>
+    <p class="projects-sub">Catatan pendek hasil kerja saya di machine learning. Bukan artikel akademik; fokus ke intuisi + keputusan praktis + hasil terukur. <a href="index.html#proyek">Lihat proyek &rarr;</a></p>
+
+    <div class="pub-list" style="margin-top: 28px">
+      <article class="pub-item" id="k-means-k4">
+        <div class="pub-year">K-Means</div>
+        <div class="pub-body">
+          <h2>Memilih k=4 di K-Means (SMA Indonesia)</h2>
+          <p class="pub-meta">Skripsi &middot; 1.529 kab/kota &middot; CRISP-DM</p>
+          <p>K-Means butuh <em>k</em>. Saya bandingkan dua sinyal: <strong>Elbow Method (WCSS)</strong> — WCSS turun tajam k=1→k=4 lalu melandai (k=4 WCSS 1.099,2) — dan <strong>Silhouette</strong>. k=4 dipilih karena lutut + cluster mudah dijelaskan. Hasil: Silhouette <strong>0,358</strong>, Davies-Bouldin <strong>0,84</strong>, Calinski-Harabasz <strong>905,9</strong>. Fitur distandardisasi (StandardScaler) supaya rasio pendidik tidak dominasi jarak. <strong>Cluster 2 (12 wilayah)</strong> rasio P/PD <strong>3,057</strong> ~7–10× cluster lain → prioritas telaah. Silhouette 0,358 bukan “sempurna”; cluster overlap wajar pada data wilayah riil.</p>
+          <p><a class="project-link" href="dashboard.html">Lihat dashboard &rarr;</a></p>
+        </div>
+      </article>
+
+      <article class="pub-item" id="smote-svm-xgboost">
+        <div class="pub-year">Klasifikasi</div>
+        <div class="pub-body">
+          <h2>SVM vs XGBoost pada data tidak seimbang (SMOTE)</h2>
+          <p class="pub-meta">Sentimen Uber &middot; JITEK 2025 &middot; penulis ketiga</p>
+          <p>Ulasan Uber tidak seimbang (2.000 ulasan: 1.456 positif, 492 negatif, 52 netral). Teks → TF-IDF. <strong>SVM</strong> paling baik <strong>94%</strong>. <strong>XGBoost</strong> <strong>91%→94%</strong> setelah <strong>SMOTE</strong> (oversampling kelas minoritas, split 90:10). Pelajaran: pada baseline, SVM kuat untuk teks sparse; SMOTE menutup gap XGBoost, tapi cek overfit + akurasi saja tidak cukup untuk kelas minoritas. Karena tidak ada target produksi real-time, akurasi + reproducibility cukup. Tidak klaim Precision@K/nDCG.</p>
+          <p><a class="project-link" href="https://doi.org/10.55606/jitek.v5i1.5735" target="_blank" rel="noopener">DOI &rarr;</a></p>
+        </div>
+      </article>
+
+      <article class="pub-item" id="sparse-dense-retrieval">
+        <div class="pub-year">Retrieval</div>
+        <div class="pub-body">
+          <h2>Sparse vs dense: TF-IDF, BM25, BERT + ANN</h2>
+          <p class="pub-meta">Information Retrieval &middot; 100 jurnal &middot; top-10</p>
+          <p>Tiga pendekatan pencarian literatur pada 100 jurnal. <strong>TF-IDF + cosine</strong> (sparse, kecocokan kata), <strong>BM25</strong> (probabilistik, saturasi + panjang dokumen), <strong>BERT + FAISS HNSW</strong> (dense, makna kontekstual + ANN). Uji 3 query, top-10. Hasil: <strong>Recall@10 ANN vs exact 1,00</strong> (ANN nyaris sama exact); query-term coverage BM25/TF-IDF <strong>0,219</strong> vs BERT+ANN <strong>0,119</strong>. Artinya BERT bisa menemukan relevan tanpa kata persis, sparse menang kecocokan istilah; ANN cepat tanpa kehilangan hasil di sini. <strong>Belum ada label relevansi manual</strong> → tidak klaim Precision@K/nDCG.</p>
+          <p><a class="project-link" href="https://github.com/tahta-id/Project-Google-Colab/blob/main/Jurnal.ipynb" target="_blank" rel="noopener">Notebook &rarr;</a></p>
+        </div>
+      </article>
+
+      <article class="pub-item" id="pembersihan-data-sma">
+        <div class="pub-year">Data cleaning</div>
+        <div class="pub-body">
+          <h2>Dari 1.542 ke 1.529: pembersihan data SMA</h2>
+          <p class="pub-meta">Kemendikdasmen 2025 &middot; CRISP-DM</p>
+          <p>Data pendidikan SMA kab/kota tidak bersih. Mulai <strong>1.542 baris</strong>; hapus <strong>13 baris Infinity/NaN</strong> → <strong>1.529</strong>. Nilai rasio bisa blow-up bila penyebut 0/Inf; cek outlier + distribusi sebelum scaling. Simpan catatan audit (berapa baris dibuang + kenapa). StandardScaler setelah pembersihan, fit hanya di data latih. Prinsip: <strong>jangan menghapus baris diam-diam</strong>; dokumentasi agar keputusan bisa dipertanggungjawabkan.</p>
+          <p><a class="project-link" href="dashboard.html">Data hasil clustering (CSV) &rarr;</a></p>
+        </div>
+      </article>
+    </div>
+  </div>
+</main>
+
+<footer class="container" style="padding: 24px 0 48px; color: var(--muted); font-size: 14px;">
+  <a href="index.html">← Kembali ke portofolio</a>
+</footer>
+
+<script src="assets/js/fx.js" defer></script>
+</body>
+</html>

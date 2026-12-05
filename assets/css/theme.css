@@ -859,3 +859,16 @@ html.js :is(.skills-head, .pub-item, .contact-form).is-visible {
   .project-fact dd { font-size: 13.5px; }
   .contact-form { padding: 16px; }
 }
+
+
+/* ---------- SCREENSHOT PROYEK ---------- */
+.project-shot { margin: 4px 0 0; display: flex; flex-direction: column; gap: 6px; }
+.project-shot img { width: 100%; height: auto; border: 1px solid var(--border); border-radius: var(--r-md); background: var(--surface); }
+.project-shot figcaption { font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
+
+/* ---------- KONTEKS ML & INDONESIA ---------- */
+.hero-note-ml { margin-top: 6px; color: var(--muted-2); }
+.context-note { font-size: 14px; line-height: 1.55; color: var(--muted); border-left: 3px solid var(--accent-2); padding-left: 12px; margin-top: 4px; }
+
+/* ---------- TULISAN ---------- */
+.main + footer a, footer a { color: var(--accent); }
