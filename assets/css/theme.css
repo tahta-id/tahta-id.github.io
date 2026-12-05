@@ -681,3 +681,20 @@ input.input-search, input[type="search"], input[type="text"], textarea { cursor:
   .btn:active, .filter-btn:active, .pager-btn:active, .nav-toggle:active, .theme-toggle:active, .btn-outline:active, .btn-primary:active { transform: none; }
   .btn.is-clicked, .filter-btn.is-clicked, .pager-btn.is-clicked, .nav-toggle.is-clicked, .theme-toggle.is-clicked, .btn-outline.is-clicked { animation: none; }
 }
+
+/* ---------- HEADER: MENYESUAIKAN LEBAR WEBSITE & TIDAK KEPOTONG ----------
+   Header selalu selebar layar; konten di dalamnya boleh turun baris,
+   tidak ada yang terpotong horizontal. */
+header.hero { width: 100%; max-width: 100%; min-width: 0; }
+
+/* bar navigasi atas selebar website, tidak dibatasi lebar container */
+header.hero > .nav.container { width: 100%; max-width: none; margin-left: 0; margin-right: 0; min-width: 0; }
+
+header.hero .nav { flex-wrap: wrap; min-width: 0; }
+
+/* nama/brand, tombol tema, dan menu tidak memaksa overflow horizontal */
+header.hero .brand { flex-shrink: 1; min-width: 0; white-space: normal; overflow-wrap: anywhere; }
+header.hero .brand-name { min-width: 0; overflow-wrap: anywhere; }
+header.hero .nav-links { min-width: 0; max-width: 100%; }
+header.hero .nav-links a { min-width: 0; overflow-wrap: anywhere; }
+header.hero .theme-toggle, header.hero .nav-toggle { flex-shrink: 0; }
