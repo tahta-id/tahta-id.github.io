@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#F7F8FC">
 <title>Portofolio Arraihan Tahta Ainullah</title>
-<meta name="description" content="Portofolio Arraihan Tahta Ainullah — data science & machine learning: K-Means clustering pendidikan, SVM vs XGBoost, dan dashboard interaktif berbasis Streamlit.">
+<meta name="description" content="Portofolio Arraihan Tahta Ainullah — data science & machine learning: K-Means clustering pendidikan, AutoML Studio, dashboard interaktif, dan proyek web.">
 <meta name="author" content="Arraihan Tahta Ainullah">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://tahta-id.github.io/">
@@ -14,7 +14,7 @@
 <meta property="og:locale" content="id_ID">
 <meta property="og:site_name" content="Portofolio Arraihan Tahta Ainullah">
 <meta property="og:title" content="Arraihan Tahta Ainullah — Data Science & Machine Learning">
-<meta property="og:description" content="Portofolio data science & machine learning: clustering pendidikan, SVM vs XGBoost, dashboard interaktif, dan publikasi ilmiah.">
+<meta property="og:description" content="Portofolio data science & machine learning: clustering pendidikan, AutoML, dashboard interaktif, dan proyek web.">
 <meta property="og:url" content="https://tahta-id.github.io/">
 <meta property="og:image" content="https://tahta-id.github.io/assets/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -22,7 +22,7 @@
 <meta property="og:image:alt" content="Kartu pratinjau portofolio Arraihan Tahta Ainullah — data science dan machine learning">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Arraihan Tahta Ainullah — Data Science & Machine Learning">
-<meta name="twitter:description" content="Portofolio data science & machine learning: clustering pendidikan, SVM vs XGBoost, dashboard interaktif, dan publikasi ilmiah.">
+<meta name="twitter:description" content="Portofolio data science & machine learning: clustering pendidikan, AutoML, dashboard interaktif, dan proyek web.">
 <meta name="twitter:image" content="https://tahta-id.github.io/assets/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -102,7 +102,6 @@
       <a href="#tentang">Tentang</a>
       <a href="#keahlian">Keahlian</a>
       <a href="#proyek">Proyek</a>
-      <a href="#publikasi">Publikasi</a>
       <a href="#pengalaman">Pengalaman</a>
       <a href="tulisan.html">Tulisan</a>
       <a href="#kontak">Kontak</a>
@@ -143,8 +142,8 @@
       <p class="meta">Lokasi: Pekanbaru, Riau &middot; Terbuka untuk: full-time / freelance / remote</p>
       <div class="about-proof" aria-label="Ringkasan bukti kerja">
         <div class="proof-item"><strong>1.529</strong><span>wilayah dianalisis</span></div>
-        <div class="proof-item"><strong>94%</strong><span>akurasi SVM</span></div>
-        <div class="proof-item"><strong>2</strong><span>publikasi ilmiah</span></div>
+        <div class="proof-item"><strong>97</strong><span>model AutoML</span></div>
+        <div class="proof-item"><strong>3</strong><span>proyek pilihan</span></div>
         <div class="proof-item"><strong>3,41</strong><span>IPK / 4,00</span></div>
       </div>
       <p class="context-note"><strong>Fokus machine learning</strong> pada data riil Indonesia: pemerintah (DPMD Dukcapil Provinsi Riau) &amp; pendidikan (Kemendikdasmen, 1.529 kab/kota SMA). Pekanbaru, Riau.</p>
@@ -272,7 +271,7 @@
   <div class="container projects-wrap">
     <div class="projects-head">
       <h2 class="section-title">Proyek pilihan</h2>
-      <p class="projects-sub">Empat proyek data science, dua proyek web/jaringan, dan eksperimen notebook yang bisa dibuka saat dibutuhkan.</p>
+      <p class="projects-sub">Proyek pilihan data science dan web; eksperimen notebook bisa dibuka saat dibutuhkan.</p>
     </div>
 
     <h3 class="projects-subtitle">Data Science</h3>
@@ -323,45 +322,9 @@
         </div>
         <p class="project-note">Versi interaktif Streamlit ada di repo — jalankan <code>streamlit run app_dashboard_skripsi.py</code>.</p>
       </article>
-
-      <article class="project-card project-card-featured">
-        <div class="project-tools">Python &middot; TF-IDF &middot; SVM &middot; XGBoost</div>
-        <h3>Sentimen Ulasan Uber: SVM vs XGBoost</h3>
-        <p class="project-summary">Membandingkan dua model klasifikasi sentimen pada ulasan aplikasi Uber, dengan penanganan kelas tidak seimbang.</p>
-        <dl class="project-facts">
-          <div class="project-fact"><dt>Masalah</dt><dd>Ulasan aplikasi Uber terlalu banyak untuk dibaca manual; perlu klasifikasi sentimen yang konsisten.</dd></div>
-          <div class="project-fact"><dt>Data</dt><dd>Dataset ulasan publik aplikasi Uber; teks diproses dengan TF-IDF.</dd></div>
-          <div class="project-fact"><dt>Pendekatan</dt><dd>Membandingkan SVM dan XGBoost, menangani ketidakseimbangan kelas dengan SMOTE, lalu mengevaluasi akurasi.</dd></div>
-          <div class="project-fact"><dt>Hasil</dt><dd>SVM 94%; XGBoost 91% &rarr; 94% setelah SMOTE.</dd></div>
-          <div class="project-fact"><dt>Dampak</dt><dd>Memberi baseline SVM vs XGBoost untuk klasifikasi sentimen serupa; hasil terbit di JITEK 5(1) 2025.</dd></div>
-          <div class="project-fact"><dt>Peran</dt><dd>Penulis ketiga — kolaborasi riset.</dd></div>
-        </dl>
-        <div class="project-links">
-          <a class="project-link" href="https://doi.org/10.55606/jitek.v5i1.5735" target="_blank" rel="noopener">Baca publikasi (DOI) &rarr;</a>
-        </div>
-      </article>
-
-      <article class="project-card project-card-featured project-card-wide">
-        <div class="project-tools">Python &middot; TF-IDF &middot; BM25 &middot; BERT &middot; FAISS</div>
-        <h3>Information Retrieval Jurnal: TF-IDF vs BM25 vs BERT + ANN</h3>
-        <p class="project-summary">Membandingkan tiga pendekatan pencarian literatur pada 100 jurnal: sparse (TF-IDF), probabilistik (BM25), dan dense (BERT + FAISS).</p>
-        <dl class="project-facts">
-          <div class="project-fact"><dt>Masalah</dt><dd>Mencari jurnal relevan dari 100 dokumen sulit jika hanya mengandalkan pencocokan kata kunci; perlu membandingkan metode retrieval.</dd></div>
-          <div class="project-fact"><dt>Data</dt><dd>100 jurnal (judul, penulis, tahun, abstrak); teks dibersihkan dengan tokenisasi, stopword removal, dan stemming/lemmatization.</dd></div>
-          <div class="project-fact"><dt>Pendekatan</dt><dd>TF-IDF + cosine similarity, BM25, dan BERT embedding + FAISS HNSW; 3 query uji, top-10.</dd></div>
-          <div class="project-fact"><dt>Hasil</dt><dd>Recall@10 ANN vs exact 1,00 pada 3 query. Query-term coverage: BM25/TF-IDF 0,219 vs BERT+ANN 0,119 — BERT menemukan dokumen relevan tanpa kecocokan kata persis.</dd></div>
-          <div class="project-fact"><dt>Dampak</dt><dd>Menunjukkan trade-off sparse vs dense retrieval; menjadi baseline untuk pencarian literatur yang lebih kontekstual.</dd></div>
-          <div class="project-fact"><dt>Peran</dt><dd>End-to-end — preprocessing, indexing, retrieval, evaluasi, dan visualisasi.</dd></div>
-        </dl>
-        <div class="project-links">
-          <a class="project-link" href="https://github.com/tahta-id/Project-Google-Colab/blob/main/Jurnal.ipynb" target="_blank" rel="noopener">Buka notebook &rarr;</a>
-          <a class="project-link" href="https://colab.research.google.com/github/tahta-id/Project-Google-Colab/blob/main/Jurnal.ipynb" target="_blank" rel="noopener">Jalankan di Colab &rarr;</a>
-        </div>
-        <p class="project-note">Catatan: belum ada label relevansi manual — evaluasi berfokus pada konsistensi ANN dan coverage istilah, bukan Precision@K.</p>
-      </article>
     </div>
 
-    <h3 class="projects-subtitle">Web &amp; Jaringan</h3>
+    <h3 class="projects-subtitle">Web</h3>
     <div class="projects-grid">
       <article class="project-card">
         <div class="project-tools">HTML &middot; Tailwind &middot; Supabase &middot; PDF</div>
@@ -373,29 +336,12 @@
           <a class="project-link" href="https://github.com/tahta-id/ojt-daily-logger" target="_blank" rel="noopener">GitHub &rarr;</a>
         </div>
       </article>
-
-      <article class="project-card">
-        <div class="project-tools">Python &middot; MikroTik API &middot; RSA &middot; JSON</div>
-        <h3>Manajemen Jaringan MikroTik + RSA</h3>
-        <p class="project-summary">Manajemen pengguna MikroTik dengan penyimpanan JSON dan enkripsi hybrid RSA. Terbit di JOCOTIS Vol. 1 No. 4 (2024).</p>
-        <div class="project-links">
-          <a class="project-link" href="https://jurnal.ittc.web.id/index.php/jct/article/view/592" target="_blank" rel="noopener">Baca publikasi &rarr;</a>
-        </div>
-      </article>
     </div>
 
     <details class="notebook-block">
-      <summary class="notebook-title">Eksperimen notebook <span>14 proyek</span></summary>
+      <summary class="notebook-title">Eksperimen notebook <span>13 proyek</span></summary>
       <p class="notebook-note">Eksplorasi tambahan dari kursus dan riset mandiri — tidak termasuk studi kasus utama. Klik untuk membuka daftar.</p>
       <ul class="notebook-list">
-        <li class="notebook-item">
-          <h4>Information Retrieval Jurnal</h4>
-          <p class="notebook-meta">Python &middot; TF-IDF &middot; BM25 &middot; BERT &middot; FAISS &middot; 100 jurnal &middot; ranking</p>
-          <div class="notebook-links">
-            <a href="https://github.com/tahta-id/Project-Google-Colab/blob/main/Jurnal.ipynb" target="_blank" rel="noopener">GitHub &rarr;</a>
-            <a href="https://colab.research.google.com/github/tahta-id/Project-Google-Colab/blob/main/Jurnal.ipynb" target="_blank" rel="noopener">Colab &rarr;</a>
-          </div>
-        </li>
         <li class="notebook-item">
           <h4>5 Dataset dengan 7 Model</h4>
           <p class="notebook-meta">7 model &middot; 5 dataset</p>
@@ -502,32 +448,6 @@
         </li>
       </ul>
     </details>
-  </div>
-</section>
-
-<!-- PUBLIKASI -->
-<section id="publikasi" class="section section-alt">
-  <div class="container pub-wrap">
-    <h2 class="section-title">Publikasi</h2>
-    <p class="pub-sub">Dua publikasi ilmiah yang relevan dengan machine learning dan keamanan jaringan. Bukan fokus utama portofolio — ini bukti tambahan bahwa pekerjaan data saya melewati proses riset dan evaluasi.</p>
-    <div class="pub-list">
-      <article class="pub-item">
-        <div class="pub-year">2025</div>
-        <div class="pub-body">
-          <h3>Penerapan Algoritma Support Vector Machine dan XGBoost dalam Mengklasifikasikan Sentimen Opini Publik terhadap Aplikasi Uber</h3>
-          <p class="pub-meta">Jurnal Informatika dan Teknologi Komputer (JITEK) &middot; Vol. 5 No. 1 &middot; penulis ketiga</p>
-          <a class="project-link" href="https://doi.org/10.55606/jitek.v5i1.5735" target="_blank" rel="noopener">Baca publikasi (DOI) &rarr;</a>
-        </div>
-      </article>
-      <article class="pub-item">
-        <div class="pub-year">2024</div>
-        <div class="pub-body">
-          <h3>Manajemen Jaringan MikroTik + RSA</h3>
-          <p class="pub-meta">JOCOTIS &middot; Vol. 1 No. 4 &middot; keamanan &amp; otomasi jaringan</p>
-          <a class="project-link" href="https://jurnal.ittc.web.id/index.php/jct/article/view/592" target="_blank" rel="noopener">Baca publikasi &rarr;</a>
-        </div>
-      </article>
-    </div>
   </div>
 </section>
 
