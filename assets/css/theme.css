@@ -384,7 +384,18 @@ a { color: inherit; }
 .contact-inner { display: flex; flex-direction: column; gap: 24px; align-items: flex-start; }
 .contact h2 { font-family: var(--font-display); font-weight: 700; font-size: clamp(30px, 4vw, 44px); line-height: 1.15; color: #FFFFFF; }
 .contact p { font-size: 18px; max-width: 560px; color: #C9D4E3; }
-.contact-actions { display: flex; flex-wrap: wrap; gap: 12px; padding-top: 8px; }
+.contact-actions {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 12px;
+  padding-top: 8px;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto; /* Satu baris; scroll lokal di layar sempit. */
+  scrollbar-width: thin;
+}
+.contact-actions > .btn { flex: 0 0 auto; white-space: nowrap; }
+.contact-form .btn { white-space: nowrap; }
 .contact .btn-ghost { border-color: rgba(255, 255, 255, 0.25); color: #FFFFFF; }
 .contact .btn-ghost:hover { border-color: var(--accent-2); color: #FFFFFF; background: rgba(255, 255, 255, 0.06); }
 
