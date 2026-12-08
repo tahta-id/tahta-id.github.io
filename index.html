@@ -272,11 +272,35 @@
   <div class="container projects-wrap">
     <div class="projects-head">
       <h2 class="section-title">Proyek pilihan</h2>
-      <p class="projects-sub">Tiga studi kasus data science dengan hasil terukur, dua proyek web/jaringan, dan eksperimen notebook yang bisa dibuka saat dibutuhkan.</p>
+      <p class="projects-sub">Empat proyek data science, dua proyek web/jaringan, dan eksperimen notebook yang bisa dibuka saat dibutuhkan.</p>
     </div>
 
     <h3 class="projects-subtitle">Data Science</h3>
     <div class="projects-grid projects-grid-featured">
+      <article class="project-card project-card-featured">
+        <div class="project-tools">Next.js &middot; React &middot; TypeScript &middot; Pyodide &middot; scikit-learn</div>
+        <h3>AutoML Studio</h3>
+        <p class="project-summary">Aplikasi web no-code untuk klasifikasi, regresi, dan clustering dari CSV/XLSX; membandingkan 97 model lalu mengekspor hasil reproducible.</p>
+        <dl class="project-facts">
+          <div class="project-fact"><dt>Masalah</dt><dd>Membuat baseline ML, membandingkan kandidat, dan mengekspor model tanpa coding atau mengirim dataset ke server.</dd></div>
+          <div class="project-fact"><dt>Data</dt><dd>CSV/XLSX; preprocessing otomatis; contoh Iris, Titanic, Tips; batas 50 MB + 100.000 baris.</dd></div>
+          <div class="project-fact"><dt>Pendekatan</dt><dd>39 klasifikasi + 46 regresi + 12 clustering; holdout + cross-validation; Pyodide + scikit-learn di Web Worker; model output dapat dipilih.</dd></div>
+          <div class="project-fact"><dt>Hasil</dt><dd>Typecheck, build, test inti, dan deploy GitHub Pages lulus. Ekspor kode Python, model <code>.joblib</code>, CSV, PDF, processed data, dan paket lengkap.</dd></div>
+          <div class="project-fact"><dt>Dampak</dt><dd>Percepat eksplorasi data dan reproducibility; validasi independen tetap diperlukan sebelum production.</dd></div>
+          <div class="project-fact"><dt>Peran</dt><dd>End-to-end web app, mesin ML, preprocessing, evaluasi, prediksi, ekspor, testing, dan deployment.</dd></div>
+        </dl>
+        <figure class="project-shot">
+          <img src="assets/projects/automl-studio.png" alt="Screenshot hasil pelatihan dan evaluasi model di AutoML Studio" loading="lazy" width="1440" height="1000">
+          <figcaption>Screenshot hasil AutoML Studio dari repo.</figcaption>
+        </figure>
+        <div class="project-links">
+          <a class="project-link" href="https://tahta-id.github.io/automl-studio/" target="_blank" rel="noopener">Lihat live &rarr;</a>
+          <a class="project-link" href="https://tahta-id.github.io/automl-studio/studio/" target="_blank" rel="noopener">Buka studio &rarr;</a>
+          <a class="project-link" href="https://github.com/tahta-id/automl-studio" target="_blank" rel="noopener">Kode GitHub &rarr;</a>
+        </div>
+        <p class="project-note">Semua pemrosesan data di browser; runtime + library pertama kali diunduh dari CDN. Dataset tidak diunggah ke server aplikasi.</p>
+      </article>
+
       <article class="project-card project-card-featured">
         <div class="project-tools">Python &middot; scikit-learn &middot; Streamlit &middot; CRISP-DM</div>
         <h3>Dashboard Cluster Pendidik SMA</h3>
