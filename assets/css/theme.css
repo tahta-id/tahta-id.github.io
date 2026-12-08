@@ -863,7 +863,16 @@ html.js :is(.skills-head, .pub-item, .contact-form).is-visible {
 
 /* ---------- SCREENSHOT PROYEK ---------- */
 .project-shot { margin: 4px 0 0; display: flex; flex-direction: column; gap: 6px; }
-.project-shot img { width: 100%; height: auto; border: 1px solid var(--border); border-radius: var(--r-md); background: var(--surface); }
+.project-shot img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1440 / 1000; /* Semua screenshot proyek berukuran rendered sama. */
+  object-fit: cover;
+  object-position: top;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--surface);
+}
 .project-shot figcaption { font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
 
 /* ---------- KONTEKS ML & INDONESIA ---------- */
