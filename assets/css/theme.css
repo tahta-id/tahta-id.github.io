@@ -779,7 +779,7 @@ header.hero .theme-toggle, header.hero .nav-toggle { flex-shrink: 0; }
 .notebook-note { font-size: 14px; line-height: 1.55; color: var(--muted); padding: 2px 0 6px; }
 .notebook-block[open] .notebook-list { margin-top: 4px; }
 
-/* ---------- PUBLIKASI ---------- */
+/* ---------- LIST + TIMELINE ---------- */
 .pub-wrap { display: flex; flex-direction: column; gap: 24px; }
 .pub-sub { font-size: 17px; color: var(--muted); max-width: 720px; }
 .pub-list { display: flex; flex-direction: column; }
